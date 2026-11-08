@@ -36,5 +36,6 @@
     "files.associations": {
         "**/src/css/*.css": "tailwindcss"
     },
-    "dotnet.defaultSolution": "./Net.Mqtt.slnx"
+    "dotnet.defaultSolution": "./Net.Mqtt.slnx",
+    "project.targetFramework": "net11.0"
 }

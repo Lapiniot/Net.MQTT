@@ -10,7 +10,11 @@ public static class DbContextOptionsBuilderExtensions
         public DbContextOptionsBuilder ConfigureSqlite(string connectionString)
         {
             return builder
+#if NET10_0
                 .UseModel(Compiled.ApplicationDbContextModel.Instance)
+#else
+#warning TODO: Optimized compiled model is not available for this target framework
+#endif
                 .UseSqlite(connectionString, options => options
                     .MigrationsAssembly(typeof(ApplicationDbContextFactory).Assembly));
         }

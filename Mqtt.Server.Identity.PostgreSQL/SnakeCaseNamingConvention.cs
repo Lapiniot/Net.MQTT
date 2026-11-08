@@ -130,12 +130,10 @@ internal sealed class SnakeCaseNamingConvention :
         if (annotation is { Name: RelationalAnnotationNames.ContainerColumnName, Value: string value }
             && complexTypeBuilder.Metadata is var metadata)
         {
-#if NET10_0_OR_GREATER
             if (annotation.GetConfigurationSource() is not ConfigurationSource.Convention)
             {
                 complexTypeBuilder.Metadata.SetContainerColumnName(ConvertToSnakeCase(value));
             }
-#endif
 
             foreach (var property in metadata.GetProperties())
             {
@@ -158,13 +156,11 @@ internal sealed class SnakeCaseNamingConvention :
         string name, IConventionAnnotation? annotation, IConventionAnnotation? oldAnnotation,
         IConventionContext<IConventionAnnotation> context)
     {
-#if NET10_0_OR_GREATER
         if (annotation is { Name: RelationalAnnotationNames.JsonPropertyName, Value: string value }
             && annotation.GetConfigurationSource() is not ConfigurationSource.Convention)
         {
             propertyBuilder.Metadata.SetJsonPropertyName(ConvertToSnakeCase(value));
         }
-#endif
     }
 
     #endregion Process complex properties

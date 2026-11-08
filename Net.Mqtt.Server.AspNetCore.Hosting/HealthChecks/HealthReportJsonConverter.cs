@@ -15,10 +15,17 @@ internal sealed class HealthReportJsonConverter : JsonConverter<HealthReport>
             ? name => policy.ConvertName(name)
             : static name => name;
 
+#if NET11_0_OR_GREATER
+        var healthStatusTypeInfo = options.GetTypeInfo<HealthStatus>();
+        var timeSpanTypeInfo = options.GetTypeInfo<TimeSpan>();
+        var stringEnumerableTypeInfo = options.GetTypeInfo<IEnumerable<string>>();
+        var stringObjectReadOnlyDictionaryTypeInfo = options.GetTypeInfo<IReadOnlyDictionary<string, object>>();
+#else
         var healthStatusTypeInfo = options.GetTypeInfo(typeof(HealthStatus));
         var timeSpanTypeInfo = options.GetTypeInfo(typeof(TimeSpan));
         var stringEnumerableTypeInfo = options.GetTypeInfo(typeof(IEnumerable<string>));
         var stringObjectReadOnlyDictionaryTypeInfo = options.GetTypeInfo(typeof(IReadOnlyDictionary<string, object>));
+#endif
 
         writer.WriteStartObject();
         writer.WritePropertyName(convertName("Status"));

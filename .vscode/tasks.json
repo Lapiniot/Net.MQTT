@@ -38,7 +38,7 @@
             "args": [
                 "build",
                 "${workspaceFolder}/Mqtt.Server",
-                "--framework=net10.0",
+                "--framework=${config:project.targetFramework}",
                 // Do not generate summary otherwise it leads to duplicate errors in Problems panel
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -56,7 +56,7 @@
             "args": [
                 "build",
                 "${workspaceFolder}/Mqtt.Benchmark",
-                "--framework=net10.0",
+                "--framework=${config:project.targetFramework}",
                 // Do not generate summary otherwise it leads to duplicate errors in Problems panel
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -194,8 +194,8 @@
             "description": "Target Framework to Use",
             "type": "pickString",
             "options": [
-                "net9.0",
-                "net10.0"
+                "net10.0",
+                "net11.0"
             ],
             "default": "net10.0"
         },

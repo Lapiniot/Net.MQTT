@@ -7,13 +7,7 @@
     <meta name="theme-color" content="#ffffff">
     <meta name="msapplication-TileColor" content="#da532c">
     <base href="/" />
-    @{
-#if NET10_0_OR_GREATER
-    }
     <ResourcePreloader />
-    @{
-#endif
-    }
     <link rel="stylesheet" href="@Assets["_content/Mqtt.Server.Web/css/app.min.css"]" />
     <link rel="stylesheet" href="@Assets["_content/Mqtt.Server.Web/Mqtt.Server.Web.bundle.scp.css"]" />
     <link rel="stylesheet" href="@Assets["_content/Microsoft.AspNetCore.Components.QuickGrid/Microsoft.AspNetCore.Components.QuickGrid.bundle.scp.css"]" />
@@ -29,21 +23,9 @@
 
 <body>
     <Routes />
-    @{
-#if NET10_0_OR_GREATER
-    }
     <ReconnectModal />
-    @{
-#endif
-    }
     <script src="@Assets["_framework/blazor.web.js"]"></script>
-    @{
-#if NET10_0_OR_GREATER
-    }
     <script src="@Assets["_content/Mqtt.Server.Web/Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script>
-    @{
-#endif
-    }
 </body>
 
 </html>

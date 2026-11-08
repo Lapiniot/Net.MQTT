@@ -77,11 +77,7 @@ if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is { Length: > 0 })
 var identity = builder.Services
     .Configure<IdentityOptions>(options =>
     {
-#if NET10_0_OR_GREATER
         options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
-#else
-        options.Stores.SchemaVersion = IdentitySchemaVersions.Version2;
-#endif
     })
     .AddDbContext<ApplicationDbContext>(options => options.ConfigureProvider(
         configuration: builder.Configuration,

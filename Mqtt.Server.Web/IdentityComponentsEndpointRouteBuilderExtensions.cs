@@ -54,7 +54,6 @@ internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
                 return TypedResults.LocalRedirect($"~/{returnUrl}");
             });
 
-#if NET10_0_OR_GREATER
             accountGroup.MapPost("/PasskeyCreationOptions", async (
                 HttpContext context,
                 [FromServices] UserManager<ApplicationUser> userManager,
@@ -93,7 +92,6 @@ internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
                 var optionsJson = await signInManager.MakePasskeyRequestOptionsAsync(user);
                 return TypedResults.Content(optionsJson, contentType: "application/json");
             });
-#endif
 
             var manageGroup = accountGroup.MapGroup("/Manage").RequireAuthorization();
 

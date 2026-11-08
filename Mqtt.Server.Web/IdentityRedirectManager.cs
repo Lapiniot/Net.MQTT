@@ -18,9 +18,6 @@ internal sealed class IdentityRedirectManager(NavigationManager navigationManage
         MaxAge = TimeSpan.FromSeconds(5),
     };
 
-#if !NET10_0_OR_GREATER
-    [System.Diagnostics.CodeAnalysis.DoesNotReturn]
-#endif
     public void RedirectTo(string? uri)
     {
         uri ??= "";
@@ -32,14 +29,8 @@ internal sealed class IdentityRedirectManager(NavigationManager navigationManage
         }
 
         navigationManager.NavigateTo(uri);
-#if !NET10_0_OR_GREATER
-        throw new InvalidOperationException($"{nameof(IdentityRedirectManager)} can only be used during static rendering.");
-#endif
     }
 
-#if !NET10_0_OR_GREATER
-    [System.Diagnostics.CodeAnalysis.DoesNotReturn]
-#endif
     public void RedirectTo(string uri, Dictionary<string, object?> queryParameters)
     {
         var uriWithoutQuery = navigationManager.ToAbsoluteUri(uri).GetLeftPart(UriPartial.Path);
@@ -47,9 +38,6 @@ internal sealed class IdentityRedirectManager(NavigationManager navigationManage
         RedirectTo(newUri);
     }
 
-#if !NET10_0_OR_GREATER
-    [System.Diagnostics.CodeAnalysis.DoesNotReturn]
-#endif
     public void RedirectToWithStatus(string uri, string message, HttpContext context)
     {
         context.Response.Cookies.Append(StatusCookieName, message, StatusCookieBuilder.Build(context));
@@ -58,14 +46,8 @@ internal sealed class IdentityRedirectManager(NavigationManager navigationManage
 
     private string CurrentPath => navigationManager.ToAbsoluteUri(navigationManager.Uri).GetLeftPart(UriPartial.Path);
 
-#if !NET10_0_OR_GREATER
-    [System.Diagnostics.CodeAnalysis.DoesNotReturn]
-#endif
     public void RedirectToCurrentPage() => RedirectTo(CurrentPath);
 
-#if !NET10_0_OR_GREATER
-    [System.Diagnostics.CodeAnalysis.DoesNotReturn]
-#endif
     public void RedirectToCurrentPageWithStatus(string message, HttpContext context)
         => RedirectToWithStatus(CurrentPath, message, context);
 

@@ -41,18 +41,12 @@
                 <div>
                     <button type="submit" class="w-full btn btn-lg btn-primary">Log in</button>
                 </div>
-                @{ 
-#if NET10_0_OR_GREATER
-                }
                 <hr />
                 <div class="flex flex-col">
                     <span class="text-gray-500 mx-auto mt-2">OR</span>
                     <PasskeySubmit Operation="PasskeyOperation.Request" Name="Input.Passkey" EmailName="Input.Email" class="btn btn-link mx-auto">Log in with a passkey</PasskeySubmit>
                 </div>
                 <hr />
-                @{
-#endif
-                }
                 <div class="mt-4 [&>p]:mb-4">
                     <p>
                         <a href="Account/ForgotPassword">Forgot your password?</a>
@@ -104,26 +98,26 @@
 
     public async Task LoginUser()
     {
-#if NET10_0_OR_GREATER
         if (!string.IsNullOrEmpty(Input.Passkey?.Error))
         {
             errorMessage = $"Error: {Input.Passkey.Error}";
             return;
         }
-#endif
 
         SignInResult result;
-#if NET10_0_OR_GREATER
         if (!string.IsNullOrEmpty(Input.Passkey?.CredentialJson))
         {
             // When performing passkey sign-in, don't perform form validation.
             result = await SignInManager.PasskeySignInAsync(Input.Passkey.CredentialJson);
         }
         else
-#endif
         {
             // If doing a password sign-in, validate the form.
+#if NET11_0_OR_GREATER
+            if (!await editContext.ValidateAsync())
+#else
             if (!editContext.Validate())
+#endif
             {
                 return;
             }
@@ -166,8 +160,6 @@
 
         [Display(Name = "Remember me?")]
         public bool RememberMe { get; set; }
-#if NET10_0_OR_GREATER
         public PasskeyInputModel? Passkey { get; set; }
-#endif
     }
 }

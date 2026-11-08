@@ -159,12 +159,7 @@ if (RuntimeOptions.WebUISupported || useMqttAuthenticationWithIdentity)
         .AddMqttServerIdentity(options =>
         {
             options.SignIn.RequireConfirmedAccount = true;
-
-#if NET10_0_OR_GREATER
             options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
-#else
-            options.Stores.SchemaVersion = IdentitySchemaVersions.Version2;
-#endif
         })
         .AddMqttServerIdentityStores(builder.Configuration);
 
@@ -238,11 +233,7 @@ healthChecks.MapMemoryHealthCheck("memory");
 
 if (RuntimeOptions.WebUISupported)
 {
-    app.UseStatusCodePagesWithReExecute("/not-found"
-#if NET10_0_OR_GREATER
-    , createScopeForStatusCodePages: true
-#endif
-    );
+    app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
     app.UseAntiforgery();
     app.UseAuthorization();
     app.MapStaticAssets();
