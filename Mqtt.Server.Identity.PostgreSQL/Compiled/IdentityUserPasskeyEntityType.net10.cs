@@ -61,7 +61,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 byte[] (IInternalEntry entry) => IdentityUserPasskeyUnsafeAccessors<string>.CredentialId(((IdentityUserPasskey<string>)(entry.Entity))),
                 byte[] (IInternalEntry entry) => IdentityUserPasskeyUnsafeAccessors<string>.CredentialId(((IdentityUserPasskey<string>)(entry.Entity))),
                 byte[] (IInternalEntry entry) => entry.ReadOriginalValue<byte[]>(credentialId, 0),
-                byte[] (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<byte[]>(credentialId, 0));
+                byte[] (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<byte[]>(credentialId, 0));
             credentialId.SetPropertyIndexes(
                 index: 0,
                 originalValueIndex: 0,
@@ -70,16 +70,16 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 storeGenerationIndex: -1);
             credentialId.TypeMapping = NpgsqlByteArrayTypeMapping.Default.Clone(
                 comparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
                     int (byte[] v) => ((object)v).GetHashCode(),
                     byte[] (byte[] v) => v),
                 keyComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 providerValueComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 mappingInfo: new RelationalTypeMappingInfo(
                     size: 1024));
@@ -111,7 +111,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(1) ? entry.ReadStoreGeneratedValue<string>(0) : (entry.FlaggedAsTemporary(1) && IdentityUserPasskeyUnsafeAccessors<string>.UserId(((IdentityUserPasskey<string>)(entry.Entity))) == null ? entry.ReadTemporaryValue<string>(0) : IdentityUserPasskeyUnsafeAccessors<string>.UserId(((IdentityUserPasskey<string>)(entry.Entity))))),
                 string (IInternalEntry entry) => IdentityUserPasskeyUnsafeAccessors<string>.UserId(((IdentityUserPasskey<string>)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(userId, 1),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(userId, 1));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(userId, 1));
             userId.SetPropertyIndexes(
                 index: 1,
                 originalValueIndex: 1,
@@ -140,11 +140,11 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { credentialId });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_user_passkey_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_user_passkeys");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { userId });
-            index.AddAnnotation("Relational:Name", "ix_identity_user_passkey_string_user_id");
+            index.AddAnnotation("Relational:Name", "ix_asp_net_user_passkeys_user_id");
 
             return runtimeEntityType;
         }
@@ -157,7 +157,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_user_passkey_string_asp_net_users_application_user_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_user_passkeys_asp_net_users_user_id");
             return runtimeForeignKey;
         }
 

@@ -55,7 +55,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => IdentityRoleUnsafeAccessors<string>.Id(((IdentityRole)(entry.Entity))),
                 string (IInternalEntry entry) => IdentityRoleUnsafeAccessors<string>.Id(((IdentityRole)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(id, 0),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(id, 0));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(id, 0));
             id.SetPropertyIndexes(
                 index: 0,
                 originalValueIndex: 0,
@@ -242,7 +242,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { id });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_role");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_roles");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { normalizedName },

@@ -217,11 +217,11 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { id });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_role_claim_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_role_claims");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { roleId });
-            index.AddAnnotation("Relational:Name", "ix_identity_role_claim_string_role_id");
+            index.AddAnnotation("Relational:Name", "ix_asp_net_role_claims_role_id");
 
             return runtimeEntityType;
         }
@@ -234,7 +234,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_role_claim_string_asp_net_roles_identity_role_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_role_claims_asp_net_roles_role_id");
             return runtimeForeignKey;
         }
 

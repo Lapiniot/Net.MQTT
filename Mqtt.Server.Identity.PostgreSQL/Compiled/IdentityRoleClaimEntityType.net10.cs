@@ -58,7 +58,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 int (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(0) ? entry.ReadStoreGeneratedValue<int>(0) : (entry.FlaggedAsTemporary(0) && IdentityRoleClaimUnsafeAccessors<string>.Id(((IdentityRoleClaim<string>)(entry.Entity))) == 0 ? entry.ReadTemporaryValue<int>(0) : IdentityRoleClaimUnsafeAccessors<string>.Id(((IdentityRoleClaim<string>)(entry.Entity))))),
                 int (IInternalEntry entry) => IdentityRoleClaimUnsafeAccessors<string>.Id(((IdentityRoleClaim<string>)(entry.Entity))),
                 int (IInternalEntry entry) => entry.ReadOriginalValue<int>(id, 0),
-                int (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<int>(id, 0));
+                int (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<int>(id, 0));
             id.SetPropertyIndexes(
                 index: 0,
                 originalValueIndex: 0,
@@ -208,7 +208,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(3) ? entry.ReadStoreGeneratedValue<string>(1) : (entry.FlaggedAsTemporary(3) && IdentityRoleClaimUnsafeAccessors<string>.RoleId(((IdentityRoleClaim<string>)(entry.Entity))) == null ? entry.ReadTemporaryValue<string>(1) : IdentityRoleClaimUnsafeAccessors<string>.RoleId(((IdentityRoleClaim<string>)(entry.Entity))))),
                 string (IInternalEntry entry) => IdentityRoleClaimUnsafeAccessors<string>.RoleId(((IdentityRoleClaim<string>)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(roleId, 3),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(roleId, 1));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(roleId, 1));
             roleId.SetPropertyIndexes(
                 index: 3,
                 originalValueIndex: 3,
@@ -237,11 +237,11 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { id });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_role_claim_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_role_claims");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { roleId });
-            index.AddAnnotation("Relational:Name", "ix_identity_role_claim_string_role_id");
+            index.AddAnnotation("Relational:Name", "ix_asp_net_role_claims_role_id");
 
             return runtimeEntityType;
         }
@@ -254,7 +254,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_role_claim_string_asp_net_roles_identity_role_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_role_claims_asp_net_roles_role_id");
             return runtimeForeignKey;
         }
 

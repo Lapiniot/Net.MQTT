@@ -222,7 +222,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { id });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_role");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_roles");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { normalizedName },

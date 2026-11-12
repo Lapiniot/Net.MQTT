@@ -58,7 +58,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 int (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(0) ? entry.ReadStoreGeneratedValue<int>(0) : (entry.FlaggedAsTemporary(0) && IdentityUserClaimUnsafeAccessors<string>.Id(((IdentityUserClaim<string>)(entry.Entity))) == 0 ? entry.ReadTemporaryValue<int>(0) : IdentityUserClaimUnsafeAccessors<string>.Id(((IdentityUserClaim<string>)(entry.Entity))))),
                 int (IInternalEntry entry) => IdentityUserClaimUnsafeAccessors<string>.Id(((IdentityUserClaim<string>)(entry.Entity))),
                 int (IInternalEntry entry) => entry.ReadOriginalValue<int>(id, 0),
-                int (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<int>(id, 0));
+                int (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<int>(id, 0));
             id.SetPropertyIndexes(
                 index: 0,
                 originalValueIndex: 0,
@@ -208,7 +208,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(3) ? entry.ReadStoreGeneratedValue<string>(1) : (entry.FlaggedAsTemporary(3) && IdentityUserClaimUnsafeAccessors<string>.UserId(((IdentityUserClaim<string>)(entry.Entity))) == null ? entry.ReadTemporaryValue<string>(1) : IdentityUserClaimUnsafeAccessors<string>.UserId(((IdentityUserClaim<string>)(entry.Entity))))),
                 string (IInternalEntry entry) => IdentityUserClaimUnsafeAccessors<string>.UserId(((IdentityUserClaim<string>)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(userId, 3),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(userId, 1));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(userId, 1));
             userId.SetPropertyIndexes(
                 index: 3,
                 originalValueIndex: 3,
@@ -237,11 +237,11 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { id });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_user_claim_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_user_claims");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { userId });
-            index.AddAnnotation("Relational:Name", "ix_identity_user_claim_string_user_id");
+            index.AddAnnotation("Relational:Name", "ix_asp_net_user_claims_user_id");
 
             return runtimeEntityType;
         }
@@ -254,7 +254,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_user_claim_string_asp_net_users_application_user_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_user_claims_asp_net_users_user_id");
             return runtimeForeignKey;
         }
 

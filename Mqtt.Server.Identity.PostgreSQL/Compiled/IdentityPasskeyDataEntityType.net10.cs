@@ -43,7 +43,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 byte[] (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(0) ? entry.ReadStoreGeneratedValue<byte[]>(0) : (entry.FlaggedAsTemporary(0) && entry.ReadShadowValue<byte[]>(0) == null ? entry.ReadTemporaryValue<byte[]>(0) : entry.ReadShadowValue<byte[]>(0))),
                 byte[] (IInternalEntry entry) => entry.ReadShadowValue<byte[]>(0),
                 byte[] (IInternalEntry entry) => entry.ReadOriginalValue<byte[]>(identityUserPasskeyCredentialId, 0),
-                byte[] (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<byte[]>(identityUserPasskeyCredentialId, 0));
+                byte[] (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<byte[]>(identityUserPasskeyCredentialId, 0));
             identityUserPasskeyCredentialId.SetPropertyIndexes(
                 index: 0,
                 originalValueIndex: 0,
@@ -52,16 +52,16 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 storeGenerationIndex: 0);
             identityUserPasskeyCredentialId.TypeMapping = NpgsqlByteArrayTypeMapping.Default.Clone(
                 comparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
                     int (byte[] v) => ((object)v).GetHashCode(),
                     byte[] (byte[] v) => v),
                 keyComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 providerValueComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 mappingInfo: new RelationalTypeMappingInfo(
                     size: 1024));
@@ -101,18 +101,19 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 storeGenerationIndex: -1);
             attestationObject.TypeMapping = NpgsqlByteArrayTypeMapping.Default.Clone(
                 comparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
                     int (byte[] v) => ((object)v).GetHashCode(),
                     byte[] (byte[] v) => v),
                 keyComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 providerValueComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()));
             attestationObject.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            attestationObject.AddAnnotation("Relational:JsonPropertyName", "attestation_object");
 
             var clientDataJson = runtimeEntityType.AddProperty(
                 "ClientDataJson",
@@ -147,18 +148,19 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 storeGenerationIndex: -1);
             clientDataJson.TypeMapping = NpgsqlByteArrayTypeMapping.Default.Clone(
                 comparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
                     int (byte[] v) => ((object)v).GetHashCode(),
                     byte[] (byte[] v) => v),
                 keyComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 providerValueComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()));
             clientDataJson.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            clientDataJson.AddAnnotation("Relational:JsonPropertyName", "client_data_json");
 
             var createdAt = runtimeEntityType.AddProperty(
                 "CreatedAt",
@@ -208,6 +210,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 clrType: typeof(DateTimeOffset),
                 jsonValueReaderWriter: new NpgsqlTimestampTzTypeMapping.NpgsqlJsonTimestampTzDateTimeOffsetReaderWriter());
             createdAt.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            createdAt.AddAnnotation("Relational:JsonPropertyName", "created_at");
 
             var isBackedUp = runtimeEntityType.AddProperty(
                 "IsBackedUp",
@@ -255,6 +258,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                     int (bool v) => ((object)v).GetHashCode(),
                     bool (bool v) => v));
             isBackedUp.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            isBackedUp.AddAnnotation("Relational:JsonPropertyName", "is_backed_up");
 
             var isBackupEligible = runtimeEntityType.AddProperty(
                 "IsBackupEligible",
@@ -302,6 +306,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                     int (bool v) => ((object)v).GetHashCode(),
                     bool (bool v) => v));
             isBackupEligible.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            isBackupEligible.AddAnnotation("Relational:JsonPropertyName", "is_backup_eligible");
 
             var isUserVerified = runtimeEntityType.AddProperty(
                 "IsUserVerified",
@@ -349,6 +354,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                     int (bool v) => ((object)v).GetHashCode(),
                     bool (bool v) => v));
             isUserVerified.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            isUserVerified.AddAnnotation("Relational:JsonPropertyName", "is_user_verified");
 
             var name = runtimeEntityType.AddProperty(
                 "Name",
@@ -398,6 +404,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 mappingInfo: new RelationalTypeMappingInfo(
                     dbType: System.Data.DbType.String));
             name.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            name.AddAnnotation("Relational:JsonPropertyName", "name");
 
             var publicKey = runtimeEntityType.AddProperty(
                 "PublicKey",
@@ -432,18 +439,19 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 storeGenerationIndex: -1);
             publicKey.TypeMapping = NpgsqlByteArrayTypeMapping.Default.Clone(
                 comparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
                     int (byte[] v) => ((object)v).GetHashCode(),
                     byte[] (byte[] v) => v),
                 keyComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()),
                 providerValueComparer: new ValueComparer<byte[]>(
-                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)(v1)), ((object)(v2))),
-                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)(v))),
+                    bool (byte[] v1, byte[] v2) => StructuralComparisons.StructuralEqualityComparer.Equals(((object)v1), ((object)v2)),
+                    int (byte[] v) => StructuralComparisons.StructuralEqualityComparer.GetHashCode(((object)v)),
                     byte[] (byte[] source) => source.ToArray()));
             publicKey.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            publicKey.AddAnnotation("Relational:JsonPropertyName", "public_key");
 
             var signCount = runtimeEntityType.AddProperty(
                 "SignCount",
@@ -479,26 +487,27 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             signCount.TypeMapping = LongTypeMapping.Default.Clone(
                 comparer: new ValueComparer<uint>(
                     bool (uint v1, uint v2) => v1 == v2,
-                    int (uint v) => ((int)(v)),
+                    int (uint v) => ((int)v),
                     uint (uint v) => v),
                 keyComparer: new ValueComparer<uint>(
                     bool (uint v1, uint v2) => v1 == v2,
-                    int (uint v) => ((int)(v)),
+                    int (uint v) => ((int)v),
                     uint (uint v) => v),
                 providerValueComparer: new ValueComparer<long>(
                     bool (long v1, long v2) => v1 == v2,
                     int (long v) => ((object)v).GetHashCode(),
                     long (long v) => v),
                 converter: new ValueConverter<uint, long>(
-                    long (uint v) => ((long)(v)),
-                    uint (long v) => ((uint)(v))),
+                    long (uint v) => ((long)v),
+                    uint (long v) => ((uint)v)),
                 jsonValueReaderWriter: new JsonConvertedValueReaderWriter<uint, long>(
                     JsonInt64ReaderWriter.Instance,
                     new ValueConverter<uint, long>(
-                        long (uint v) => ((long)(v)),
-                        uint (long v) => ((uint)(v)))));
+                        long (uint v) => ((long)v),
+                        uint (long v) => ((uint)v))));
             signCount.SetSentinelFromProviderValue(0L);
             signCount.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            signCount.AddAnnotation("Relational:JsonPropertyName", "sign_count");
 
             var transports = runtimeEntityType.AddProperty(
                 "Transports",
@@ -567,6 +576,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var transportsElementType = transports.SetElementType(typeof(string));
             transportsElementType.TypeMapping = transports.TypeMapping.ElementTypeMapping;
             transports.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+            transports.AddAnnotation("Relational:JsonPropertyName", "transports");
 
             var key = runtimeEntityType.AddKey(
                 new[] { identityUserPasskeyCredentialId });
@@ -621,7 +631,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 shadowIndex: -1,
                 relationshipIndex: 2,
                 storeGenerationIndex: -1);
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_passkey_data_asp_net_user_passkeys_identity_user_pass");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_passkey_data_asp_net_user_passkeys_identity_user_p");
             return runtimeForeignKey;
         }
 

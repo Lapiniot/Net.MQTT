@@ -496,7 +496,8 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 typeof(string),
                 propertyInfo: typeof(IdentityUser<string>).GetProperty("PhoneNumber", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
                 fieldInfo: typeof(IdentityUser<string>).GetField("<PhoneNumber>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
-                nullable: true);
+                nullable: true,
+                maxLength: 256);
             phoneNumber.SetGetter(
                 string (ApplicationUser entity) => IdentityUserUnsafeAccessors<string>.PhoneNumber(entity),
                 bool (ApplicationUser entity) => IdentityUserUnsafeAccessors<string>.PhoneNumber(entity) == null,
@@ -518,7 +519,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 shadowIndex: -1,
                 relationshipIndex: -1,
                 storeGenerationIndex: -1);
-            phoneNumber.TypeMapping = StringTypeMapping.Default.Clone(
+            phoneNumber.TypeMapping = NpgsqlStringTypeMapping.Default.Clone(
                 comparer: new ValueComparer<string>(
                     bool (string v1, string v2) => v1 == v2,
                     int (string v) => ((object)v).GetHashCode(),
@@ -532,7 +533,9 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                     int (string v) => ((object)v).GetHashCode(),
                     string (string v) => v),
                 mappingInfo: new RelationalTypeMappingInfo(
-                    dbType: System.Data.DbType.String));
+                    storeTypeName: "character varying(256)",
+                    size: 256));
+            phoneNumber.TypeMapping = ((NpgsqlStringTypeMapping)phoneNumber.TypeMapping).Clone(npgsqlDbType: NpgsqlTypes.NpgsqlDbType.Varchar);
             phoneNumber.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
             phoneNumber.AddAnnotation("Relational:ColumnName", "phone_number");
 
@@ -718,7 +721,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { id });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_application_user");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_users");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { normalizedEmail });

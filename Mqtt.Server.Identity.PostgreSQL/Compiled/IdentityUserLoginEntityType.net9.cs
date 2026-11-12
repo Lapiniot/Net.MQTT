@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.Mapping;
 
 #pragma warning disable 219, 612, 618
 #nullable disable
@@ -36,7 +37,8 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 typeof(string),
                 propertyInfo: typeof(IdentityUserLogin<string>).GetProperty("LoginProvider", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
                 fieldInfo: typeof(IdentityUserLogin<string>).GetField("<LoginProvider>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
-                afterSaveBehavior: PropertySaveBehavior.Throw);
+                afterSaveBehavior: PropertySaveBehavior.Throw,
+                maxLength: 128);
             loginProvider.SetGetter(
                 string (IdentityUserLogin<string> entity) => IdentityUserLoginUnsafeAccessors<string>.LoginProvider(entity),
                 bool (IdentityUserLogin<string> entity) => IdentityUserLoginUnsafeAccessors<string>.LoginProvider(entity) == null,
@@ -58,7 +60,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 shadowIndex: -1,
                 relationshipIndex: 0,
                 storeGenerationIndex: -1);
-            loginProvider.TypeMapping = StringTypeMapping.Default.Clone(
+            loginProvider.TypeMapping = NpgsqlStringTypeMapping.Default.Clone(
                 comparer: new ValueComparer<string>(
                     bool (string v1, string v2) => v1 == v2,
                     int (string v) => ((object)v).GetHashCode(),
@@ -72,7 +74,9 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                     int (string v) => ((object)v).GetHashCode(),
                     string (string v) => v),
                 mappingInfo: new RelationalTypeMappingInfo(
-                    dbType: System.Data.DbType.String));
+                    storeTypeName: "character varying(128)",
+                    size: 128));
+            loginProvider.TypeMapping = ((NpgsqlStringTypeMapping)loginProvider.TypeMapping).Clone(npgsqlDbType: NpgsqlTypes.NpgsqlDbType.Varchar);
             loginProvider.SetCurrentValueComparer(new EntryCurrentValueComparer<string>(loginProvider));
             loginProvider.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
             loginProvider.AddAnnotation("Relational:ColumnName", "login_provider");
@@ -82,7 +86,8 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 typeof(string),
                 propertyInfo: typeof(IdentityUserLogin<string>).GetProperty("ProviderKey", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
                 fieldInfo: typeof(IdentityUserLogin<string>).GetField("<ProviderKey>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
-                afterSaveBehavior: PropertySaveBehavior.Throw);
+                afterSaveBehavior: PropertySaveBehavior.Throw,
+                maxLength: 128);
             providerKey.SetGetter(
                 string (IdentityUserLogin<string> entity) => IdentityUserLoginUnsafeAccessors<string>.ProviderKey(entity),
                 bool (IdentityUserLogin<string> entity) => IdentityUserLoginUnsafeAccessors<string>.ProviderKey(entity) == null,
@@ -104,7 +109,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 shadowIndex: -1,
                 relationshipIndex: 1,
                 storeGenerationIndex: -1);
-            providerKey.TypeMapping = StringTypeMapping.Default.Clone(
+            providerKey.TypeMapping = NpgsqlStringTypeMapping.Default.Clone(
                 comparer: new ValueComparer<string>(
                     bool (string v1, string v2) => v1 == v2,
                     int (string v) => ((object)v).GetHashCode(),
@@ -118,7 +123,9 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                     int (string v) => ((object)v).GetHashCode(),
                     string (string v) => v),
                 mappingInfo: new RelationalTypeMappingInfo(
-                    dbType: System.Data.DbType.String));
+                    storeTypeName: "character varying(128)",
+                    size: 128));
+            providerKey.TypeMapping = ((NpgsqlStringTypeMapping)providerKey.TypeMapping).Clone(npgsqlDbType: NpgsqlTypes.NpgsqlDbType.Varchar);
             providerKey.SetCurrentValueComparer(new EntryCurrentValueComparer<string>(providerKey));
             providerKey.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
             providerKey.AddAnnotation("Relational:ColumnName", "provider_key");
@@ -216,11 +223,11 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { loginProvider, providerKey });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_user_login_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_user_logins");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { userId });
-            index.AddAnnotation("Relational:Name", "ix_identity_user_login_string_user_id");
+            index.AddAnnotation("Relational:Name", "ix_asp_net_user_logins_user_id");
 
             return runtimeEntityType;
         }
@@ -233,7 +240,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_user_login_string_asp_net_users_application_user_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_user_logins_asp_net_users_user_id");
             return runtimeForeignKey;
         }
 

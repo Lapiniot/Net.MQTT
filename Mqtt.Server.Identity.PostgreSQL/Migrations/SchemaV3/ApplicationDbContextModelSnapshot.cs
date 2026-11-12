@@ -17,7 +17,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -44,7 +44,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("normalized_name");
 
                     b.HasKey("Id")
-                        .HasName("pk_identity_role");
+                        .HasName("pk_asp_net_roles");
 
                     b.HasIndex("NormalizedName")
                         .IsUnique()
@@ -76,10 +76,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("role_id");
 
                     b.HasKey("Id")
-                        .HasName("pk_identity_role_claim_string");
+                        .HasName("pk_asp_net_role_claims");
 
                     b.HasIndex("RoleId")
-                        .HasDatabaseName("ix_identity_role_claim_string_role_id");
+                        .HasDatabaseName("ix_asp_net_role_claims_role_id");
 
                     b.ToTable("asp_net_role_claims", (string)null);
                 });
@@ -107,10 +107,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("user_id");
 
                     b.HasKey("Id")
-                        .HasName("pk_identity_user_claim_string");
+                        .HasName("pk_asp_net_user_claims");
 
                     b.HasIndex("UserId")
-                        .HasDatabaseName("ix_identity_user_claim_string_user_id");
+                        .HasDatabaseName("ix_asp_net_user_claims_user_id");
 
                     b.ToTable("asp_net_user_claims", (string)null);
                 });
@@ -137,10 +137,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("user_id");
 
                     b.HasKey("LoginProvider", "ProviderKey")
-                        .HasName("pk_identity_user_login_string");
+                        .HasName("pk_asp_net_user_logins");
 
                     b.HasIndex("UserId")
-                        .HasDatabaseName("ix_identity_user_login_string_user_id");
+                        .HasDatabaseName("ix_asp_net_user_logins_user_id");
 
                     b.ToTable("asp_net_user_logins", (string)null);
                 });
@@ -158,10 +158,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("user_id");
 
                     b.HasKey("CredentialId")
-                        .HasName("pk_identity_user_passkey_string");
+                        .HasName("pk_asp_net_user_passkeys");
 
                     b.HasIndex("UserId")
-                        .HasDatabaseName("ix_identity_user_passkey_string_user_id");
+                        .HasDatabaseName("ix_asp_net_user_passkeys_user_id");
 
                     b.ToTable("asp_net_user_passkeys", (string)null);
                 });
@@ -177,10 +177,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("role_id");
 
                     b.HasKey("UserId", "RoleId")
-                        .HasName("pk_identity_user_role_string");
+                        .HasName("pk_asp_net_user_roles");
 
                     b.HasIndex("RoleId")
-                        .HasDatabaseName("ix_identity_user_role_string_role_id");
+                        .HasDatabaseName("ix_asp_net_user_roles_role_id");
 
                     b.ToTable("asp_net_user_roles", (string)null);
                 });
@@ -206,7 +206,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("value");
 
                     b.HasKey("UserId", "LoginProvider", "Name")
-                        .HasName("pk_identity_user_token_string");
+                        .HasName("pk_asp_net_user_tokens");
 
                     b.ToTable("asp_net_user_tokens", (string)null);
                 });
@@ -280,7 +280,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasColumnName("user_name");
 
                     b.HasKey("Id")
-                        .HasName("pk_application_user");
+                        .HasName("pk_asp_net_users");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("email_index");
@@ -299,7 +299,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_role_claim_string_asp_net_roles_identity_role_id");
+                        .HasConstraintName("fk_asp_net_role_claims_asp_net_roles_role_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -309,7 +309,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_user_claim_string_asp_net_users_application_user_id");
+                        .HasConstraintName("fk_asp_net_user_claims_asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
@@ -319,7 +319,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_user_login_string_asp_net_users_application_user_id");
+                        .HasConstraintName("fk_asp_net_user_logins_asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserPasskey<string>", b =>
@@ -329,45 +329,57 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_user_passkey_string_asp_net_users_application_user_id");
+                        .HasConstraintName("fk_asp_net_user_passkeys_asp_net_users_user_id");
 
                     b.OwnsOne("Microsoft.AspNetCore.Identity.IdentityPasskeyData", "Data", b1 =>
                         {
                             b1.Property<byte[]>("IdentityUserPasskeyCredentialId");
 
                             b1.Property<byte[]>("AttestationObject")
-                                .IsRequired();
+                                .IsRequired()
+                                .HasJsonPropertyName("attestation_object");
 
                             b1.Property<byte[]>("ClientDataJson")
-                                .IsRequired();
+                                .IsRequired()
+                                .HasJsonPropertyName("client_data_json");
 
-                            b1.Property<DateTimeOffset>("CreatedAt");
+                            b1.Property<DateTimeOffset>("CreatedAt")
+                                .HasJsonPropertyName("created_at");
 
-                            b1.Property<bool>("IsBackedUp");
+                            b1.Property<bool>("IsBackedUp")
+                                .HasJsonPropertyName("is_backed_up");
 
-                            b1.Property<bool>("IsBackupEligible");
+                            b1.Property<bool>("IsBackupEligible")
+                                .HasJsonPropertyName("is_backup_eligible");
 
-                            b1.Property<bool>("IsUserVerified");
+                            b1.Property<bool>("IsUserVerified")
+                                .HasJsonPropertyName("is_user_verified");
 
-                            b1.Property<string>("Name");
+                            b1.Property<string>("Name")
+                                .HasJsonPropertyName("name");
 
                             b1.Property<byte[]>("PublicKey")
-                                .IsRequired();
+                                .IsRequired()
+                                .HasJsonPropertyName("public_key");
 
-                            b1.Property<long>("SignCount");
+                            b1.Property<long>("SignCount")
+                                .HasJsonPropertyName("sign_count");
 
-                            b1.PrimitiveCollection<string>("Transports");
+                            b1.PrimitiveCollection<string>("Transports")
+                                .HasJsonPropertyName("transports");
 
                             b1.HasKey("IdentityUserPasskeyCredentialId")
                                 .HasName("pk_identity_passkey_data");
 
                             b1.ToTable("asp_net_user_passkeys");
 
-                            b1.ToJson("data");
+                            b1
+                                .ToJson("data")
+                                .HasColumnType("jsonb");
 
                             b1.WithOwner()
                                 .HasForeignKey("IdentityUserPasskeyCredentialId")
-                                .HasConstraintName("fk_identity_passkey_data_asp_net_user_passkeys_identity_user_pass");
+                                .HasConstraintName("fk_identity_passkey_data_asp_net_user_passkeys_identity_user_p");
                         });
 
                     b.Navigation("Data")
@@ -381,14 +393,14 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_user_role_string_asp_net_roles_identity_role_id");
+                        .HasConstraintName("fk_asp_net_user_roles_asp_net_roles_role_id");
 
                     b.HasOne("Mqtt.Server.Identity.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_user_role_string_asp_net_users_application_user_id");
+                        .HasConstraintName("fk_asp_net_user_roles_asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -398,7 +410,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_identity_user_token_string_asp_net_users_application_user_id");
+                        .HasConstraintName("fk_asp_net_user_tokens_asp_net_users_user_id");
                 });
 #pragma warning restore 612, 618
         }

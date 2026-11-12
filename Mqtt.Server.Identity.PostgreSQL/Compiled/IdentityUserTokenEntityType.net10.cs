@@ -56,7 +56,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => (entry.FlaggedAsStoreGenerated(0) ? entry.ReadStoreGeneratedValue<string>(0) : (entry.FlaggedAsTemporary(0) && IdentityUserTokenUnsafeAccessors<string>.UserId(((IdentityUserToken<string>)(entry.Entity))) == null ? entry.ReadTemporaryValue<string>(0) : IdentityUserTokenUnsafeAccessors<string>.UserId(((IdentityUserToken<string>)(entry.Entity))))),
                 string (IInternalEntry entry) => IdentityUserTokenUnsafeAccessors<string>.UserId(((IdentityUserToken<string>)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(userId, 0),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(userId, 0));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(userId, 0));
             userId.SetPropertyIndexes(
                 index: 0,
                 originalValueIndex: 0,
@@ -108,7 +108,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => IdentityUserTokenUnsafeAccessors<string>.LoginProvider(((IdentityUserToken<string>)(entry.Entity))),
                 string (IInternalEntry entry) => IdentityUserTokenUnsafeAccessors<string>.LoginProvider(((IdentityUserToken<string>)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(loginProvider, 1),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(loginProvider, 1));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(loginProvider, 1));
             loginProvider.SetPropertyIndexes(
                 index: 1,
                 originalValueIndex: 1,
@@ -162,7 +162,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 string (IInternalEntry entry) => IdentityUserTokenUnsafeAccessors<string>.Name(((IdentityUserToken<string>)(entry.Entity))),
                 string (IInternalEntry entry) => IdentityUserTokenUnsafeAccessors<string>.Name(((IdentityUserToken<string>)(entry.Entity))),
                 string (IInternalEntry entry) => entry.ReadOriginalValue<string>(name, 2),
-                string (IInternalEntry entry) => ((InternalEntityEntry)(entry)).ReadRelationshipSnapshotValue<string>(name, 2));
+                string (IInternalEntry entry) => ((InternalEntityEntry)entry).ReadRelationshipSnapshotValue<string>(name, 2));
             name.SetPropertyIndexes(
                 index: 2,
                 originalValueIndex: 2,
@@ -243,7 +243,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { userId, loginProvider, name });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_user_token_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_user_tokens");
 
             return runtimeEntityType;
         }
@@ -256,7 +256,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_user_token_string_asp_net_users_application_user_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_user_tokens_asp_net_users_user_id");
             return runtimeForeignKey;
         }
 

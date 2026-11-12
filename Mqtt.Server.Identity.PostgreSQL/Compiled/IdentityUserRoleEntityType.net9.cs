@@ -126,11 +126,11 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var key = runtimeEntityType.AddKey(
                 new[] { userId, roleId });
             runtimeEntityType.SetPrimaryKey(key);
-            key.AddAnnotation("Relational:Name", "pk_identity_user_role_string");
+            key.AddAnnotation("Relational:Name", "pk_asp_net_user_roles");
 
             var index = runtimeEntityType.AddIndex(
                 new[] { roleId });
-            index.AddAnnotation("Relational:Name", "ix_identity_user_role_string_role_id");
+            index.AddAnnotation("Relational:Name", "ix_asp_net_user_roles_role_id");
 
             return runtimeEntityType;
         }
@@ -143,7 +143,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_user_role_string_asp_net_roles_identity_role_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_user_roles_asp_net_roles_role_id");
             return runtimeForeignKey;
         }
 
@@ -155,7 +155,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 deleteBehavior: DeleteBehavior.Cascade,
                 required: true);
 
-            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_identity_user_role_string_asp_net_users_application_user_id");
+            runtimeForeignKey.AddAnnotation("Relational:Name", "fk_asp_net_user_roles_asp_net_users_user_id");
             return runtimeForeignKey;
         }
 

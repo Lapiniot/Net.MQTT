@@ -17,7 +17,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
     public partial class ApplicationDbContextModel
     {
         private ApplicationDbContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("ff6c45bc-e88c-4493-88ae-9b943b181d68"), entityTypeCount: 7)
+            : base(skipDetectChanges: false, modelId: new Guid("81e41a6b-aa86-47c4-957a-abcc8a9af17f"), entityTypeCount: 7)
         {
         }
 
@@ -47,7 +47,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             ApplicationUserEntityType.CreateAnnotations(applicationUser);
 
             AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
-            AddAnnotation("ProductVersion", "9.0.9");
+            AddAnnotation("ProductVersion", "9.0.22");
             AddAnnotation("Relational:MaxIdentifierLength", 63);
             AddRuntimeAnnotation("Relational:RelationalModelFactory", () => CreateRelationalModel());
         }
@@ -119,15 +119,15 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             RelationalModel.CreateColumnMapping(concurrency_stampColumn, identityRole.FindProperty("ConcurrencyStamp")!, asp_net_rolesTableMapping);
             RelationalModel.CreateColumnMapping(nameColumn, identityRole.FindProperty("Name")!, asp_net_rolesTableMapping);
             RelationalModel.CreateColumnMapping(normalized_nameColumn, identityRole.FindProperty("NormalizedName")!, asp_net_rolesTableMapping);
-            var pk_identity_role = new UniqueConstraint("pk_identity_role", asp_net_rolesTable, new[] { idColumn });
-            asp_net_rolesTable.PrimaryKey = pk_identity_role;
-            pk_identity_role.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<string>(pk_identity_role));
-            var pk_identity_roleKey = RelationalModel.GetKey(this,
+            var pk_asp_net_roles = new UniqueConstraint("pk_asp_net_roles", asp_net_rolesTable, new[] { idColumn });
+            asp_net_rolesTable.PrimaryKey = pk_asp_net_roles;
+            pk_asp_net_roles.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<string>(pk_asp_net_roles));
+            var pk_asp_net_rolesKey = RelationalModel.GetKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityRole",
                 new[] { "Id" });
-            pk_identity_role.MappedKeys.Add(pk_identity_roleKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_identity_roleKey).Add(pk_identity_role);
-            asp_net_rolesTable.UniqueConstraints.Add("pk_identity_role", pk_identity_role);
+            pk_asp_net_roles.MappedKeys.Add(pk_asp_net_rolesKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_rolesKey).Add(pk_asp_net_roles);
+            asp_net_rolesTable.UniqueConstraints.Add("pk_asp_net_roles", pk_asp_net_roles);
             var role_name_index = new TableIndex(
             "role_name_index", asp_net_rolesTable, new[] { normalized_nameColumn }, true);
             role_name_index.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(role_name_index));
@@ -196,24 +196,24 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             RelationalModel.CreateColumnMapping(claim_typeColumn, identityRoleClaim.FindProperty("ClaimType")!, asp_net_role_claimsTableMapping);
             RelationalModel.CreateColumnMapping(claim_valueColumn, identityRoleClaim.FindProperty("ClaimValue")!, asp_net_role_claimsTableMapping);
             RelationalModel.CreateColumnMapping(role_idColumn, identityRoleClaim.FindProperty("RoleId")!, asp_net_role_claimsTableMapping);
-            var pk_identity_role_claim_string = new UniqueConstraint("pk_identity_role_claim_string", asp_net_role_claimsTable, new[] { idColumn0 });
-            asp_net_role_claimsTable.PrimaryKey = pk_identity_role_claim_string;
-            pk_identity_role_claim_string.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<int>(pk_identity_role_claim_string));
-            var pk_identity_role_claim_stringKey = RelationalModel.GetKey(this,
+            var pk_asp_net_role_claims = new UniqueConstraint("pk_asp_net_role_claims", asp_net_role_claimsTable, new[] { idColumn0 });
+            asp_net_role_claimsTable.PrimaryKey = pk_asp_net_role_claims;
+            pk_asp_net_role_claims.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<int>(pk_asp_net_role_claims));
+            var pk_asp_net_role_claimsKey = RelationalModel.GetKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>",
                 new[] { "Id" });
-            pk_identity_role_claim_string.MappedKeys.Add(pk_identity_role_claim_stringKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_identity_role_claim_stringKey).Add(pk_identity_role_claim_string);
-            asp_net_role_claimsTable.UniqueConstraints.Add("pk_identity_role_claim_string", pk_identity_role_claim_string);
-            var ix_identity_role_claim_string_role_id = new TableIndex(
-            "ix_identity_role_claim_string_role_id", asp_net_role_claimsTable, new[] { role_idColumn }, false);
-            ix_identity_role_claim_string_role_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_identity_role_claim_string_role_id));
-            var ix_identity_role_claim_string_role_idIx = RelationalModel.GetIndex(this,
+            pk_asp_net_role_claims.MappedKeys.Add(pk_asp_net_role_claimsKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_role_claimsKey).Add(pk_asp_net_role_claims);
+            asp_net_role_claimsTable.UniqueConstraints.Add("pk_asp_net_role_claims", pk_asp_net_role_claims);
+            var ix_asp_net_role_claims_role_id = new TableIndex(
+            "ix_asp_net_role_claims_role_id", asp_net_role_claimsTable, new[] { role_idColumn }, false);
+            ix_asp_net_role_claims_role_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_asp_net_role_claims_role_id));
+            var ix_asp_net_role_claims_role_idIx = RelationalModel.GetIndex(this,
                 "Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>",
                 new[] { "RoleId" });
-            ix_identity_role_claim_string_role_id.MappedIndexes.Add(ix_identity_role_claim_string_role_idIx);
-            RelationalModel.GetOrCreateTableIndexes(ix_identity_role_claim_string_role_idIx).Add(ix_identity_role_claim_string_role_id);
-            asp_net_role_claimsTable.Indexes.Add("ix_identity_role_claim_string_role_id", ix_identity_role_claim_string_role_id);
+            ix_asp_net_role_claims_role_id.MappedIndexes.Add(ix_asp_net_role_claims_role_idIx);
+            RelationalModel.GetOrCreateTableIndexes(ix_asp_net_role_claims_role_idIx).Add(ix_asp_net_role_claims_role_id);
+            asp_net_role_claimsTable.Indexes.Add("ix_asp_net_role_claims_role_id", ix_asp_net_role_claims_role_id);
 
             var identityUserClaim = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>")!;
 
@@ -273,38 +273,38 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             RelationalModel.CreateColumnMapping(claim_typeColumn0, identityUserClaim.FindProperty("ClaimType")!, asp_net_user_claimsTableMapping);
             RelationalModel.CreateColumnMapping(claim_valueColumn0, identityUserClaim.FindProperty("ClaimValue")!, asp_net_user_claimsTableMapping);
             RelationalModel.CreateColumnMapping(user_idColumn, identityUserClaim.FindProperty("UserId")!, asp_net_user_claimsTableMapping);
-            var pk_identity_user_claim_string = new UniqueConstraint("pk_identity_user_claim_string", asp_net_user_claimsTable, new[] { idColumn1 });
-            asp_net_user_claimsTable.PrimaryKey = pk_identity_user_claim_string;
-            pk_identity_user_claim_string.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<int>(pk_identity_user_claim_string));
-            var pk_identity_user_claim_stringKey = RelationalModel.GetKey(this,
+            var pk_asp_net_user_claims = new UniqueConstraint("pk_asp_net_user_claims", asp_net_user_claimsTable, new[] { idColumn1 });
+            asp_net_user_claimsTable.PrimaryKey = pk_asp_net_user_claims;
+            pk_asp_net_user_claims.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<int>(pk_asp_net_user_claims));
+            var pk_asp_net_user_claimsKey = RelationalModel.GetKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserClaim<string>",
                 new[] { "Id" });
-            pk_identity_user_claim_string.MappedKeys.Add(pk_identity_user_claim_stringKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_identity_user_claim_stringKey).Add(pk_identity_user_claim_string);
-            asp_net_user_claimsTable.UniqueConstraints.Add("pk_identity_user_claim_string", pk_identity_user_claim_string);
-            var ix_identity_user_claim_string_user_id = new TableIndex(
-            "ix_identity_user_claim_string_user_id", asp_net_user_claimsTable, new[] { user_idColumn }, false);
-            ix_identity_user_claim_string_user_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_identity_user_claim_string_user_id));
-            var ix_identity_user_claim_string_user_idIx = RelationalModel.GetIndex(this,
+            pk_asp_net_user_claims.MappedKeys.Add(pk_asp_net_user_claimsKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_user_claimsKey).Add(pk_asp_net_user_claims);
+            asp_net_user_claimsTable.UniqueConstraints.Add("pk_asp_net_user_claims", pk_asp_net_user_claims);
+            var ix_asp_net_user_claims_user_id = new TableIndex(
+            "ix_asp_net_user_claims_user_id", asp_net_user_claimsTable, new[] { user_idColumn }, false);
+            ix_asp_net_user_claims_user_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_asp_net_user_claims_user_id));
+            var ix_asp_net_user_claims_user_idIx = RelationalModel.GetIndex(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserClaim<string>",
                 new[] { "UserId" });
-            ix_identity_user_claim_string_user_id.MappedIndexes.Add(ix_identity_user_claim_string_user_idIx);
-            RelationalModel.GetOrCreateTableIndexes(ix_identity_user_claim_string_user_idIx).Add(ix_identity_user_claim_string_user_id);
-            asp_net_user_claimsTable.Indexes.Add("ix_identity_user_claim_string_user_id", ix_identity_user_claim_string_user_id);
+            ix_asp_net_user_claims_user_id.MappedIndexes.Add(ix_asp_net_user_claims_user_idIx);
+            RelationalModel.GetOrCreateTableIndexes(ix_asp_net_user_claims_user_idIx).Add(ix_asp_net_user_claims_user_id);
+            asp_net_user_claimsTable.Indexes.Add("ix_asp_net_user_claims_user_id", ix_asp_net_user_claims_user_id);
 
             var identityUserLogin = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>")!;
 
             var defaultTableMappings2 = new List<TableMappingBase<ColumnMappingBase>>();
             identityUserLogin.SetRuntimeAnnotation("Relational:DefaultMappings", defaultTableMappings2);
             var microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase = new TableBase("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", null, relationalModel);
-            var login_providerColumnBase = new ColumnBase<ColumnMappingBase>("login_provider", "text", microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase);
+            var login_providerColumnBase = new ColumnBase<ColumnMappingBase>("login_provider", "character varying(128)", microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase);
             microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase.Columns.Add("login_provider", login_providerColumnBase);
             var provider_display_nameColumnBase = new ColumnBase<ColumnMappingBase>("provider_display_name", "text", microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase)
             {
                 IsNullable = true
             };
             microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase.Columns.Add("provider_display_name", provider_display_nameColumnBase);
-            var provider_keyColumnBase = new ColumnBase<ColumnMappingBase>("provider_key", "text", microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase);
+            var provider_keyColumnBase = new ColumnBase<ColumnMappingBase>("provider_key", "character varying(128)", microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase);
             microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase.Columns.Add("provider_key", provider_keyColumnBase);
             var user_idColumnBase0 = new ColumnBase<ColumnMappingBase>("user_id", "text", microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase);
             microsoftAspNetCoreIdentityIdentityUserLoginstringTableBase.Columns.Add("user_id", user_idColumnBase0);
@@ -320,10 +320,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var tableMappings2 = new List<TableMapping>();
             identityUserLogin.SetRuntimeAnnotation("Relational:TableMappings", tableMappings2);
             var asp_net_user_loginsTable = new Table("asp_net_user_logins", null, relationalModel);
-            var login_providerColumn = new Column("login_provider", "text", asp_net_user_loginsTable);
+            var login_providerColumn = new Column("login_provider", "character varying(128)", asp_net_user_loginsTable);
             asp_net_user_loginsTable.Columns.Add("login_provider", login_providerColumn);
             login_providerColumn.Accessors = ColumnAccessorsFactory.CreateGeneric<string>(login_providerColumn);
-            var provider_keyColumn = new Column("provider_key", "text", asp_net_user_loginsTable);
+            var provider_keyColumn = new Column("provider_key", "character varying(128)", asp_net_user_loginsTable);
             asp_net_user_loginsTable.Columns.Add("provider_key", provider_keyColumn);
             provider_keyColumn.Accessors = ColumnAccessorsFactory.CreateGeneric<string>(provider_keyColumn);
             var provider_display_nameColumn = new Column("provider_display_name", "text", asp_net_user_loginsTable)
@@ -343,24 +343,24 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             RelationalModel.CreateColumnMapping(provider_keyColumn, identityUserLogin.FindProperty("ProviderKey")!, asp_net_user_loginsTableMapping);
             RelationalModel.CreateColumnMapping(provider_display_nameColumn, identityUserLogin.FindProperty("ProviderDisplayName")!, asp_net_user_loginsTableMapping);
             RelationalModel.CreateColumnMapping(user_idColumn0, identityUserLogin.FindProperty("UserId")!, asp_net_user_loginsTableMapping);
-            var pk_identity_user_login_string = new UniqueConstraint("pk_identity_user_login_string", asp_net_user_loginsTable, new[] { login_providerColumn, provider_keyColumn });
-            asp_net_user_loginsTable.PrimaryKey = pk_identity_user_login_string;
-            pk_identity_user_login_string.SetRowKeyValueFactory(new CompositeRowKeyValueFactory(pk_identity_user_login_string));
-            var pk_identity_user_login_stringKey = RelationalModel.GetKey(this,
+            var pk_asp_net_user_logins = new UniqueConstraint("pk_asp_net_user_logins", asp_net_user_loginsTable, new[] { login_providerColumn, provider_keyColumn });
+            asp_net_user_loginsTable.PrimaryKey = pk_asp_net_user_logins;
+            pk_asp_net_user_logins.SetRowKeyValueFactory(new CompositeRowKeyValueFactory(pk_asp_net_user_logins));
+            var pk_asp_net_user_loginsKey = RelationalModel.GetKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserLogin<string>",
                 new[] { "LoginProvider", "ProviderKey" });
-            pk_identity_user_login_string.MappedKeys.Add(pk_identity_user_login_stringKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_identity_user_login_stringKey).Add(pk_identity_user_login_string);
-            asp_net_user_loginsTable.UniqueConstraints.Add("pk_identity_user_login_string", pk_identity_user_login_string);
-            var ix_identity_user_login_string_user_id = new TableIndex(
-            "ix_identity_user_login_string_user_id", asp_net_user_loginsTable, new[] { user_idColumn0 }, false);
-            ix_identity_user_login_string_user_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_identity_user_login_string_user_id));
-            var ix_identity_user_login_string_user_idIx = RelationalModel.GetIndex(this,
+            pk_asp_net_user_logins.MappedKeys.Add(pk_asp_net_user_loginsKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_user_loginsKey).Add(pk_asp_net_user_logins);
+            asp_net_user_loginsTable.UniqueConstraints.Add("pk_asp_net_user_logins", pk_asp_net_user_logins);
+            var ix_asp_net_user_logins_user_id = new TableIndex(
+            "ix_asp_net_user_logins_user_id", asp_net_user_loginsTable, new[] { user_idColumn0 }, false);
+            ix_asp_net_user_logins_user_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_asp_net_user_logins_user_id));
+            var ix_asp_net_user_logins_user_idIx = RelationalModel.GetIndex(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserLogin<string>",
                 new[] { "UserId" });
-            ix_identity_user_login_string_user_id.MappedIndexes.Add(ix_identity_user_login_string_user_idIx);
-            RelationalModel.GetOrCreateTableIndexes(ix_identity_user_login_string_user_idIx).Add(ix_identity_user_login_string_user_id);
-            asp_net_user_loginsTable.Indexes.Add("ix_identity_user_login_string_user_id", ix_identity_user_login_string_user_id);
+            ix_asp_net_user_logins_user_id.MappedIndexes.Add(ix_asp_net_user_logins_user_idIx);
+            RelationalModel.GetOrCreateTableIndexes(ix_asp_net_user_logins_user_idIx).Add(ix_asp_net_user_logins_user_id);
+            asp_net_user_loginsTable.Indexes.Add("ix_asp_net_user_logins_user_id", ix_asp_net_user_logins_user_id);
 
             var identityUserRole = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserRole<string>")!;
 
@@ -393,33 +393,33 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             tableMappings3.Add(asp_net_user_rolesTableMapping);
             RelationalModel.CreateColumnMapping(role_idColumn0, identityUserRole.FindProperty("RoleId")!, asp_net_user_rolesTableMapping);
             RelationalModel.CreateColumnMapping(user_idColumn1, identityUserRole.FindProperty("UserId")!, asp_net_user_rolesTableMapping);
-            var pk_identity_user_role_string = new UniqueConstraint("pk_identity_user_role_string", asp_net_user_rolesTable, new[] { user_idColumn1, role_idColumn0 });
-            asp_net_user_rolesTable.PrimaryKey = pk_identity_user_role_string;
-            pk_identity_user_role_string.SetRowKeyValueFactory(new CompositeRowKeyValueFactory(pk_identity_user_role_string));
-            var pk_identity_user_role_stringKey = RelationalModel.GetKey(this,
+            var pk_asp_net_user_roles = new UniqueConstraint("pk_asp_net_user_roles", asp_net_user_rolesTable, new[] { user_idColumn1, role_idColumn0 });
+            asp_net_user_rolesTable.PrimaryKey = pk_asp_net_user_roles;
+            pk_asp_net_user_roles.SetRowKeyValueFactory(new CompositeRowKeyValueFactory(pk_asp_net_user_roles));
+            var pk_asp_net_user_rolesKey = RelationalModel.GetKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserRole<string>",
                 new[] { "UserId", "RoleId" });
-            pk_identity_user_role_string.MappedKeys.Add(pk_identity_user_role_stringKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_identity_user_role_stringKey).Add(pk_identity_user_role_string);
-            asp_net_user_rolesTable.UniqueConstraints.Add("pk_identity_user_role_string", pk_identity_user_role_string);
-            var ix_identity_user_role_string_role_id = new TableIndex(
-            "ix_identity_user_role_string_role_id", asp_net_user_rolesTable, new[] { role_idColumn0 }, false);
-            ix_identity_user_role_string_role_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_identity_user_role_string_role_id));
-            var ix_identity_user_role_string_role_idIx = RelationalModel.GetIndex(this,
+            pk_asp_net_user_roles.MappedKeys.Add(pk_asp_net_user_rolesKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_user_rolesKey).Add(pk_asp_net_user_roles);
+            asp_net_user_rolesTable.UniqueConstraints.Add("pk_asp_net_user_roles", pk_asp_net_user_roles);
+            var ix_asp_net_user_roles_role_id = new TableIndex(
+            "ix_asp_net_user_roles_role_id", asp_net_user_rolesTable, new[] { role_idColumn0 }, false);
+            ix_asp_net_user_roles_role_id.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(ix_asp_net_user_roles_role_id));
+            var ix_asp_net_user_roles_role_idIx = RelationalModel.GetIndex(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserRole<string>",
                 new[] { "RoleId" });
-            ix_identity_user_role_string_role_id.MappedIndexes.Add(ix_identity_user_role_string_role_idIx);
-            RelationalModel.GetOrCreateTableIndexes(ix_identity_user_role_string_role_idIx).Add(ix_identity_user_role_string_role_id);
-            asp_net_user_rolesTable.Indexes.Add("ix_identity_user_role_string_role_id", ix_identity_user_role_string_role_id);
+            ix_asp_net_user_roles_role_id.MappedIndexes.Add(ix_asp_net_user_roles_role_idIx);
+            RelationalModel.GetOrCreateTableIndexes(ix_asp_net_user_roles_role_idIx).Add(ix_asp_net_user_roles_role_id);
+            asp_net_user_rolesTable.Indexes.Add("ix_asp_net_user_roles_role_id", ix_asp_net_user_roles_role_id);
 
             var identityUserToken = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserToken<string>")!;
 
             var defaultTableMappings4 = new List<TableMappingBase<ColumnMappingBase>>();
             identityUserToken.SetRuntimeAnnotation("Relational:DefaultMappings", defaultTableMappings4);
             var microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase = new TableBase("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", null, relationalModel);
-            var login_providerColumnBase0 = new ColumnBase<ColumnMappingBase>("login_provider", "text", microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase);
+            var login_providerColumnBase0 = new ColumnBase<ColumnMappingBase>("login_provider", "character varying(128)", microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase);
             microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase.Columns.Add("login_provider", login_providerColumnBase0);
-            var nameColumnBase0 = new ColumnBase<ColumnMappingBase>("name", "text", microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase);
+            var nameColumnBase0 = new ColumnBase<ColumnMappingBase>("name", "character varying(128)", microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase);
             microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase.Columns.Add("name", nameColumnBase0);
             var user_idColumnBase2 = new ColumnBase<ColumnMappingBase>("user_id", "text", microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase);
             microsoftAspNetCoreIdentityIdentityUserTokenstringTableBase.Columns.Add("user_id", user_idColumnBase2);
@@ -443,10 +443,10 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             var user_idColumn2 = new Column("user_id", "text", asp_net_user_tokensTable);
             asp_net_user_tokensTable.Columns.Add("user_id", user_idColumn2);
             user_idColumn2.Accessors = ColumnAccessorsFactory.CreateGeneric<string>(user_idColumn2);
-            var login_providerColumn0 = new Column("login_provider", "text", asp_net_user_tokensTable);
+            var login_providerColumn0 = new Column("login_provider", "character varying(128)", asp_net_user_tokensTable);
             asp_net_user_tokensTable.Columns.Add("login_provider", login_providerColumn0);
             login_providerColumn0.Accessors = ColumnAccessorsFactory.CreateGeneric<string>(login_providerColumn0);
-            var nameColumn0 = new Column("name", "text", asp_net_user_tokensTable);
+            var nameColumn0 = new Column("name", "character varying(128)", asp_net_user_tokensTable);
             asp_net_user_tokensTable.Columns.Add("name", nameColumn0);
             nameColumn0.Accessors = ColumnAccessorsFactory.CreateGeneric<string>(nameColumn0);
             var valueColumn = new Column("value", "text", asp_net_user_tokensTable)
@@ -463,15 +463,15 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             RelationalModel.CreateColumnMapping(nameColumn0, identityUserToken.FindProperty("Name")!, asp_net_user_tokensTableMapping);
             RelationalModel.CreateColumnMapping(user_idColumn2, identityUserToken.FindProperty("UserId")!, asp_net_user_tokensTableMapping);
             RelationalModel.CreateColumnMapping(valueColumn, identityUserToken.FindProperty("Value")!, asp_net_user_tokensTableMapping);
-            var pk_identity_user_token_string = new UniqueConstraint("pk_identity_user_token_string", asp_net_user_tokensTable, new[] { user_idColumn2, login_providerColumn0, nameColumn0 });
-            asp_net_user_tokensTable.PrimaryKey = pk_identity_user_token_string;
-            pk_identity_user_token_string.SetRowKeyValueFactory(new CompositeRowKeyValueFactory(pk_identity_user_token_string));
-            var pk_identity_user_token_stringKey = RelationalModel.GetKey(this,
+            var pk_asp_net_user_tokens = new UniqueConstraint("pk_asp_net_user_tokens", asp_net_user_tokensTable, new[] { user_idColumn2, login_providerColumn0, nameColumn0 });
+            asp_net_user_tokensTable.PrimaryKey = pk_asp_net_user_tokens;
+            pk_asp_net_user_tokens.SetRowKeyValueFactory(new CompositeRowKeyValueFactory(pk_asp_net_user_tokens));
+            var pk_asp_net_user_tokensKey = RelationalModel.GetKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserToken<string>",
                 new[] { "UserId", "LoginProvider", "Name" });
-            pk_identity_user_token_string.MappedKeys.Add(pk_identity_user_token_stringKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_identity_user_token_stringKey).Add(pk_identity_user_token_string);
-            asp_net_user_tokensTable.UniqueConstraints.Add("pk_identity_user_token_string", pk_identity_user_token_string);
+            pk_asp_net_user_tokens.MappedKeys.Add(pk_asp_net_user_tokensKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_user_tokensKey).Add(pk_asp_net_user_tokens);
+            asp_net_user_tokensTable.UniqueConstraints.Add("pk_asp_net_user_tokens", pk_asp_net_user_tokens);
 
             var applicationUser = FindEntityType("Mqtt.Server.Identity.Data.ApplicationUser")!;
 
@@ -516,7 +516,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 IsNullable = true
             };
             mqttServerIdentityDataApplicationUserTableBase.Columns.Add("password_hash", password_hashColumnBase);
-            var phone_numberColumnBase = new ColumnBase<ColumnMappingBase>("phone_number", "text", mqttServerIdentityDataApplicationUserTableBase)
+            var phone_numberColumnBase = new ColumnBase<ColumnMappingBase>("phone_number", "character varying(256)", mqttServerIdentityDataApplicationUserTableBase)
             {
                 IsNullable = true
             };
@@ -606,7 +606,7 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             };
             asp_net_usersTable.Columns.Add("password_hash", password_hashColumn);
             password_hashColumn.Accessors = ColumnAccessorsFactory.CreateGeneric<string>(password_hashColumn);
-            var phone_numberColumn = new Column("phone_number", "text", asp_net_usersTable)
+            var phone_numberColumn = new Column("phone_number", "character varying(256)", asp_net_usersTable)
             {
                 IsNullable = true
             };
@@ -649,15 +649,15 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             RelationalModel.CreateColumnMapping(security_stampColumn, applicationUser.FindProperty("SecurityStamp")!, asp_net_usersTableMapping);
             RelationalModel.CreateColumnMapping(two_factor_enabledColumn, applicationUser.FindProperty("TwoFactorEnabled")!, asp_net_usersTableMapping);
             RelationalModel.CreateColumnMapping(user_nameColumn, applicationUser.FindProperty("UserName")!, asp_net_usersTableMapping);
-            var pk_application_user = new UniqueConstraint("pk_application_user", asp_net_usersTable, new[] { idColumn2 });
-            asp_net_usersTable.PrimaryKey = pk_application_user;
-            pk_application_user.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<string>(pk_application_user));
-            var pk_application_userKey = RelationalModel.GetKey(this,
+            var pk_asp_net_users = new UniqueConstraint("pk_asp_net_users", asp_net_usersTable, new[] { idColumn2 });
+            asp_net_usersTable.PrimaryKey = pk_asp_net_users;
+            pk_asp_net_users.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<string>(pk_asp_net_users));
+            var pk_asp_net_usersKey = RelationalModel.GetKey(this,
                 "Mqtt.Server.Identity.Data.ApplicationUser",
                 new[] { "Id" });
-            pk_application_user.MappedKeys.Add(pk_application_userKey);
-            RelationalModel.GetOrCreateUniqueConstraints(pk_application_userKey).Add(pk_application_user);
-            asp_net_usersTable.UniqueConstraints.Add("pk_application_user", pk_application_user);
+            pk_asp_net_users.MappedKeys.Add(pk_asp_net_usersKey);
+            RelationalModel.GetOrCreateUniqueConstraints(pk_asp_net_usersKey).Add(pk_asp_net_users);
+            asp_net_usersTable.UniqueConstraints.Add("pk_asp_net_users", pk_asp_net_users);
             var email_index = new TableIndex(
             "email_index", asp_net_usersTable, new[] { normalized_emailColumn }, false);
             email_index.SetRowIndexValueFactory(new SimpleRowIndexValueFactory<string>(email_index));
@@ -676,90 +676,90 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             user_name_index.MappedIndexes.Add(user_name_indexIx);
             RelationalModel.GetOrCreateTableIndexes(user_name_indexIx).Add(user_name_index);
             asp_net_usersTable.Indexes.Add("user_name_index", user_name_index);
-            var fk_identity_role_claim_string_asp_net_roles_identity_role_id = new ForeignKeyConstraint(
-                "fk_identity_role_claim_string_asp_net_roles_identity_role_id", asp_net_role_claimsTable, asp_net_rolesTable,
+            var fk_asp_net_role_claims_asp_net_roles_role_id = new ForeignKeyConstraint(
+                "fk_asp_net_role_claims_asp_net_roles_role_id", asp_net_role_claimsTable, asp_net_rolesTable,
                 new[] { role_idColumn },
-                asp_net_rolesTable.FindUniqueConstraint("pk_identity_role")!, ReferentialAction.Cascade);
-            fk_identity_role_claim_string_asp_net_roles_identity_role_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_identity_role_claim_string_asp_net_roles_identity_role_id));
-            var fk_identity_role_claim_string_asp_net_roles_identity_role_idFk = RelationalModel.GetForeignKey(this,
+                asp_net_rolesTable.FindUniqueConstraint("pk_asp_net_roles")!, ReferentialAction.Cascade);
+            fk_asp_net_role_claims_asp_net_roles_role_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_asp_net_role_claims_asp_net_roles_role_id));
+            var fk_asp_net_role_claims_asp_net_roles_role_idFk = RelationalModel.GetForeignKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>",
                 new[] { "RoleId" },
                 "Microsoft.AspNetCore.Identity.IdentityRole",
                 new[] { "Id" });
-            fk_identity_role_claim_string_asp_net_roles_identity_role_id.MappedForeignKeys.Add(fk_identity_role_claim_string_asp_net_roles_identity_role_idFk);
-            RelationalModel.GetOrCreateForeignKeyConstraints(fk_identity_role_claim_string_asp_net_roles_identity_role_idFk).Add(fk_identity_role_claim_string_asp_net_roles_identity_role_id);
-            asp_net_role_claimsTable.ForeignKeyConstraints.Add(fk_identity_role_claim_string_asp_net_roles_identity_role_id);
-            asp_net_rolesTable.ReferencingForeignKeyConstraints.Add(fk_identity_role_claim_string_asp_net_roles_identity_role_id);
-            var fk_identity_user_claim_string_asp_net_users_application_user_id = new ForeignKeyConstraint(
-                "fk_identity_user_claim_string_asp_net_users_application_user_id", asp_net_user_claimsTable, asp_net_usersTable,
+            fk_asp_net_role_claims_asp_net_roles_role_id.MappedForeignKeys.Add(fk_asp_net_role_claims_asp_net_roles_role_idFk);
+            RelationalModel.GetOrCreateForeignKeyConstraints(fk_asp_net_role_claims_asp_net_roles_role_idFk).Add(fk_asp_net_role_claims_asp_net_roles_role_id);
+            asp_net_role_claimsTable.ForeignKeyConstraints.Add(fk_asp_net_role_claims_asp_net_roles_role_id);
+            asp_net_rolesTable.ReferencingForeignKeyConstraints.Add(fk_asp_net_role_claims_asp_net_roles_role_id);
+            var fk_asp_net_user_claims_asp_net_users_user_id = new ForeignKeyConstraint(
+                "fk_asp_net_user_claims_asp_net_users_user_id", asp_net_user_claimsTable, asp_net_usersTable,
                 new[] { user_idColumn },
-                asp_net_usersTable.FindUniqueConstraint("pk_application_user")!, ReferentialAction.Cascade);
-            fk_identity_user_claim_string_asp_net_users_application_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_identity_user_claim_string_asp_net_users_application_user_id));
-            var fk_identity_user_claim_string_asp_net_users_application_user_idFk = RelationalModel.GetForeignKey(this,
+                asp_net_usersTable.FindUniqueConstraint("pk_asp_net_users")!, ReferentialAction.Cascade);
+            fk_asp_net_user_claims_asp_net_users_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_asp_net_user_claims_asp_net_users_user_id));
+            var fk_asp_net_user_claims_asp_net_users_user_idFk = RelationalModel.GetForeignKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserClaim<string>",
                 new[] { "UserId" },
                 "Mqtt.Server.Identity.Data.ApplicationUser",
                 new[] { "Id" });
-            fk_identity_user_claim_string_asp_net_users_application_user_id.MappedForeignKeys.Add(fk_identity_user_claim_string_asp_net_users_application_user_idFk);
-            RelationalModel.GetOrCreateForeignKeyConstraints(fk_identity_user_claim_string_asp_net_users_application_user_idFk).Add(fk_identity_user_claim_string_asp_net_users_application_user_id);
-            asp_net_user_claimsTable.ForeignKeyConstraints.Add(fk_identity_user_claim_string_asp_net_users_application_user_id);
-            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_identity_user_claim_string_asp_net_users_application_user_id);
-            var fk_identity_user_login_string_asp_net_users_application_user_id = new ForeignKeyConstraint(
-                "fk_identity_user_login_string_asp_net_users_application_user_id", asp_net_user_loginsTable, asp_net_usersTable,
+            fk_asp_net_user_claims_asp_net_users_user_id.MappedForeignKeys.Add(fk_asp_net_user_claims_asp_net_users_user_idFk);
+            RelationalModel.GetOrCreateForeignKeyConstraints(fk_asp_net_user_claims_asp_net_users_user_idFk).Add(fk_asp_net_user_claims_asp_net_users_user_id);
+            asp_net_user_claimsTable.ForeignKeyConstraints.Add(fk_asp_net_user_claims_asp_net_users_user_id);
+            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_asp_net_user_claims_asp_net_users_user_id);
+            var fk_asp_net_user_logins_asp_net_users_user_id = new ForeignKeyConstraint(
+                "fk_asp_net_user_logins_asp_net_users_user_id", asp_net_user_loginsTable, asp_net_usersTable,
                 new[] { user_idColumn0 },
-                asp_net_usersTable.FindUniqueConstraint("pk_application_user")!, ReferentialAction.Cascade);
-            fk_identity_user_login_string_asp_net_users_application_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_identity_user_login_string_asp_net_users_application_user_id));
-            var fk_identity_user_login_string_asp_net_users_application_user_idFk = RelationalModel.GetForeignKey(this,
+                asp_net_usersTable.FindUniqueConstraint("pk_asp_net_users")!, ReferentialAction.Cascade);
+            fk_asp_net_user_logins_asp_net_users_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_asp_net_user_logins_asp_net_users_user_id));
+            var fk_asp_net_user_logins_asp_net_users_user_idFk = RelationalModel.GetForeignKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserLogin<string>",
                 new[] { "UserId" },
                 "Mqtt.Server.Identity.Data.ApplicationUser",
                 new[] { "Id" });
-            fk_identity_user_login_string_asp_net_users_application_user_id.MappedForeignKeys.Add(fk_identity_user_login_string_asp_net_users_application_user_idFk);
-            RelationalModel.GetOrCreateForeignKeyConstraints(fk_identity_user_login_string_asp_net_users_application_user_idFk).Add(fk_identity_user_login_string_asp_net_users_application_user_id);
-            asp_net_user_loginsTable.ForeignKeyConstraints.Add(fk_identity_user_login_string_asp_net_users_application_user_id);
-            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_identity_user_login_string_asp_net_users_application_user_id);
-            var fk_identity_user_role_string_asp_net_roles_identity_role_id = new ForeignKeyConstraint(
-                "fk_identity_user_role_string_asp_net_roles_identity_role_id", asp_net_user_rolesTable, asp_net_rolesTable,
+            fk_asp_net_user_logins_asp_net_users_user_id.MappedForeignKeys.Add(fk_asp_net_user_logins_asp_net_users_user_idFk);
+            RelationalModel.GetOrCreateForeignKeyConstraints(fk_asp_net_user_logins_asp_net_users_user_idFk).Add(fk_asp_net_user_logins_asp_net_users_user_id);
+            asp_net_user_loginsTable.ForeignKeyConstraints.Add(fk_asp_net_user_logins_asp_net_users_user_id);
+            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_asp_net_user_logins_asp_net_users_user_id);
+            var fk_asp_net_user_roles_asp_net_roles_role_id = new ForeignKeyConstraint(
+                "fk_asp_net_user_roles_asp_net_roles_role_id", asp_net_user_rolesTable, asp_net_rolesTable,
                 new[] { role_idColumn0 },
-                asp_net_rolesTable.FindUniqueConstraint("pk_identity_role")!, ReferentialAction.Cascade);
-            fk_identity_user_role_string_asp_net_roles_identity_role_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_identity_user_role_string_asp_net_roles_identity_role_id));
-            var fk_identity_user_role_string_asp_net_roles_identity_role_idFk = RelationalModel.GetForeignKey(this,
+                asp_net_rolesTable.FindUniqueConstraint("pk_asp_net_roles")!, ReferentialAction.Cascade);
+            fk_asp_net_user_roles_asp_net_roles_role_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_asp_net_user_roles_asp_net_roles_role_id));
+            var fk_asp_net_user_roles_asp_net_roles_role_idFk = RelationalModel.GetForeignKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserRole<string>",
                 new[] { "RoleId" },
                 "Microsoft.AspNetCore.Identity.IdentityRole",
                 new[] { "Id" });
-            fk_identity_user_role_string_asp_net_roles_identity_role_id.MappedForeignKeys.Add(fk_identity_user_role_string_asp_net_roles_identity_role_idFk);
-            RelationalModel.GetOrCreateForeignKeyConstraints(fk_identity_user_role_string_asp_net_roles_identity_role_idFk).Add(fk_identity_user_role_string_asp_net_roles_identity_role_id);
-            asp_net_user_rolesTable.ForeignKeyConstraints.Add(fk_identity_user_role_string_asp_net_roles_identity_role_id);
-            asp_net_rolesTable.ReferencingForeignKeyConstraints.Add(fk_identity_user_role_string_asp_net_roles_identity_role_id);
-            var fk_identity_user_role_string_asp_net_users_application_user_id = new ForeignKeyConstraint(
-                "fk_identity_user_role_string_asp_net_users_application_user_id", asp_net_user_rolesTable, asp_net_usersTable,
+            fk_asp_net_user_roles_asp_net_roles_role_id.MappedForeignKeys.Add(fk_asp_net_user_roles_asp_net_roles_role_idFk);
+            RelationalModel.GetOrCreateForeignKeyConstraints(fk_asp_net_user_roles_asp_net_roles_role_idFk).Add(fk_asp_net_user_roles_asp_net_roles_role_id);
+            asp_net_user_rolesTable.ForeignKeyConstraints.Add(fk_asp_net_user_roles_asp_net_roles_role_id);
+            asp_net_rolesTable.ReferencingForeignKeyConstraints.Add(fk_asp_net_user_roles_asp_net_roles_role_id);
+            var fk_asp_net_user_roles_asp_net_users_user_id = new ForeignKeyConstraint(
+                "fk_asp_net_user_roles_asp_net_users_user_id", asp_net_user_rolesTable, asp_net_usersTable,
                 new[] { user_idColumn1 },
-                asp_net_usersTable.FindUniqueConstraint("pk_application_user")!, ReferentialAction.Cascade);
-            fk_identity_user_role_string_asp_net_users_application_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_identity_user_role_string_asp_net_users_application_user_id));
-            var fk_identity_user_role_string_asp_net_users_application_user_idFk = RelationalModel.GetForeignKey(this,
+                asp_net_usersTable.FindUniqueConstraint("pk_asp_net_users")!, ReferentialAction.Cascade);
+            fk_asp_net_user_roles_asp_net_users_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_asp_net_user_roles_asp_net_users_user_id));
+            var fk_asp_net_user_roles_asp_net_users_user_idFk = RelationalModel.GetForeignKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserRole<string>",
                 new[] { "UserId" },
                 "Mqtt.Server.Identity.Data.ApplicationUser",
                 new[] { "Id" });
-            fk_identity_user_role_string_asp_net_users_application_user_id.MappedForeignKeys.Add(fk_identity_user_role_string_asp_net_users_application_user_idFk);
-            RelationalModel.GetOrCreateForeignKeyConstraints(fk_identity_user_role_string_asp_net_users_application_user_idFk).Add(fk_identity_user_role_string_asp_net_users_application_user_id);
-            asp_net_user_rolesTable.ForeignKeyConstraints.Add(fk_identity_user_role_string_asp_net_users_application_user_id);
-            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_identity_user_role_string_asp_net_users_application_user_id);
-            var fk_identity_user_token_string_asp_net_users_application_user_id = new ForeignKeyConstraint(
-                "fk_identity_user_token_string_asp_net_users_application_user_id", asp_net_user_tokensTable, asp_net_usersTable,
+            fk_asp_net_user_roles_asp_net_users_user_id.MappedForeignKeys.Add(fk_asp_net_user_roles_asp_net_users_user_idFk);
+            RelationalModel.GetOrCreateForeignKeyConstraints(fk_asp_net_user_roles_asp_net_users_user_idFk).Add(fk_asp_net_user_roles_asp_net_users_user_id);
+            asp_net_user_rolesTable.ForeignKeyConstraints.Add(fk_asp_net_user_roles_asp_net_users_user_id);
+            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_asp_net_user_roles_asp_net_users_user_id);
+            var fk_asp_net_user_tokens_asp_net_users_user_id = new ForeignKeyConstraint(
+                "fk_asp_net_user_tokens_asp_net_users_user_id", asp_net_user_tokensTable, asp_net_usersTable,
                 new[] { user_idColumn2 },
-                asp_net_usersTable.FindUniqueConstraint("pk_application_user")!, ReferentialAction.Cascade);
-            fk_identity_user_token_string_asp_net_users_application_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_identity_user_token_string_asp_net_users_application_user_id));
-            var fk_identity_user_token_string_asp_net_users_application_user_idFk = RelationalModel.GetForeignKey(this,
+                asp_net_usersTable.FindUniqueConstraint("pk_asp_net_users")!, ReferentialAction.Cascade);
+            fk_asp_net_user_tokens_asp_net_users_user_id.SetRowForeignKeyValueFactory(RowForeignKeyValueFactoryFactory.CreateSimpleNullableFactory<string, string>(fk_asp_net_user_tokens_asp_net_users_user_id));
+            var fk_asp_net_user_tokens_asp_net_users_user_idFk = RelationalModel.GetForeignKey(this,
                 "Microsoft.AspNetCore.Identity.IdentityUserToken<string>",
                 new[] { "UserId" },
                 "Mqtt.Server.Identity.Data.ApplicationUser",
                 new[] { "Id" });
-            fk_identity_user_token_string_asp_net_users_application_user_id.MappedForeignKeys.Add(fk_identity_user_token_string_asp_net_users_application_user_idFk);
-            RelationalModel.GetOrCreateForeignKeyConstraints(fk_identity_user_token_string_asp_net_users_application_user_idFk).Add(fk_identity_user_token_string_asp_net_users_application_user_id);
-            asp_net_user_tokensTable.ForeignKeyConstraints.Add(fk_identity_user_token_string_asp_net_users_application_user_id);
-            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_identity_user_token_string_asp_net_users_application_user_id);
+            fk_asp_net_user_tokens_asp_net_users_user_id.MappedForeignKeys.Add(fk_asp_net_user_tokens_asp_net_users_user_idFk);
+            RelationalModel.GetOrCreateForeignKeyConstraints(fk_asp_net_user_tokens_asp_net_users_user_idFk).Add(fk_asp_net_user_tokens_asp_net_users_user_id);
+            asp_net_user_tokensTable.ForeignKeyConstraints.Add(fk_asp_net_user_tokens_asp_net_users_user_id);
+            asp_net_usersTable.ReferencingForeignKeyConstraints.Add(fk_asp_net_user_tokens_asp_net_users_user_id);
             return relationalModel.MakeReadOnly();
         }
     }
