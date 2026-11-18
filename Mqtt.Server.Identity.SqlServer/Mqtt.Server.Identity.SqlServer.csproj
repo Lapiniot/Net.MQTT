@@ -15,11 +15,6 @@
   <ItemGroup>
     <Compile Remove="Compiled/**" />
     <Compile Include="Compiled/*.net$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)', 1)).cs" />
-    <Compile Remove="Migrations/SchemaV3/**" />
-  </ItemGroup>
-
-  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
-    <Compile Remove="Migrations/SchemaV2/ApplicationDbContextModelSnapshot.cs" />
   </ItemGroup>
 
   <ItemGroup>
