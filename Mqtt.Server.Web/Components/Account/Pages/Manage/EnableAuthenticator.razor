@@ -53,8 +53,10 @@ else
                                 <label for="Input.Code" class="form-label">Verification Code</label>
                                 <ValidationMessage For="() => Input.Code" class="text-danger" />
                             </div>
-                            <button type="submit" class="w-full btn btn-lg btn-primary">Verify</button>
-                            <ValidationSummary class="text-danger" role="alert" />
+                            <button type="submit" class="w-100 btn btn-lg btn-primary">Verify</button>
+                            <div role="alert" aria-atomic="true">
+                                <ValidationSummary class="text-danger" />
+                            </div>
                         </EditForm>
                     </div>
                 </div>
@@ -66,6 +68,7 @@ else
 @code {
     private EditContext? editContext;
     private const string AuthenticatorUriFormat = "otpauth://totp/{0}:{1}?secret={2}&issuer={0}&digits=6";
+
     private string? message;
     private ApplicationUser? user;
     private string? sharedKey;
@@ -75,11 +78,16 @@ else
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
+    [SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]
+    private string? IdentityStatusMessage { get; set; }
+
     [SupplyParameterFromForm]
     private InputModel Input { get; set; } = default!;
 
     protected override async Task OnInitializedAsync()
     {
+        message = IdentityStatusMessage;
+        IdentityStatusMessage = null;
         Input ??= new();
         editContext = new(Input);
         editContext.SetFieldCssClassProvider(OmitValidStateFieldCssClassProvider.Instance);
@@ -87,7 +95,7 @@ else
         user = await UserManager.GetUserAsync(HttpContext.User);
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            RedirectManager.RedirectTo("Account/InvalidUser");
             return;
         }
 
@@ -98,7 +106,7 @@ else
     {
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            RedirectManager.RedirectTo("Account/InvalidUser");
             return;
         }
 
@@ -126,7 +134,12 @@ else
         }
         else
         {
-            RedirectManager.RedirectToWithStatus("Account/Manage/TwoFactorAuthentication", message, HttpContext);
+            IdentityStatusMessage = message;
+#if NET10_0
+            RedirectManager.RedirectTo("Account/Manage/TwoFactorAuthentication", message, HttpContext);
+#else
+            RedirectManager.RedirectTo("Account/Manage/TwoFactorAuthentication");
+#endif
         }
     }
 

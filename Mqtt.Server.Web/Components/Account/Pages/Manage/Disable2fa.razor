@@ -8,7 +8,7 @@
 
 <PageTitle>Disable two-factor authentication (2FA)</PageTitle>
 
-<StatusMessage />
+<StatusMessage Message="@message" />
 <h5>Disable two-factor authentication (2FA)</h5>
 
 <div class="alert alert-warning [&>p]:mb-4" role="alert">
@@ -29,17 +29,24 @@
 </div>
 
 @code {
+    private string? message;
     private ApplicationUser? user;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
+    [SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]
+    private string? IdentityStatusMessage { get; set; }
+
     protected override async Task OnInitializedAsync()
     {
+        message = IdentityStatusMessage;
+        IdentityStatusMessage = null;
+
         user = await UserManager.GetUserAsync(HttpContext.User);
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            RedirectManager.RedirectTo("Account/InvalidUser");
             return;
         }
 
@@ -53,7 +60,7 @@
     {
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            RedirectManager.RedirectTo("Account/InvalidUser");
             return;
         }
 
@@ -65,9 +72,11 @@
 
         var userId = await UserManager.GetUserIdAsync(user);
         Logger.LogInformation("User with ID '{UserId}' has disabled 2fa.", userId);
-        RedirectManager.RedirectToWithStatus(
-            "Account/Manage/TwoFactorAuthentication",
-            "2fa has been disabled. You can reenable 2fa when you setup an authenticator app",
-            HttpContext);
+        IdentityStatusMessage = "2fa has been disabled. You can reenable 2fa when you setup an authenticator app";
+#if NET10_0
+        RedirectManager.RedirectTo("Account/Manage/TwoFactorAuthentication", IdentityStatusMessage, HttpContext);
+#else
+        RedirectManager.RedirectTo("Account/Manage/TwoFactorAuthentication");
+#endif
     }
 }

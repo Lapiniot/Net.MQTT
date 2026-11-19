@@ -40,6 +40,22 @@ public static class ConfigureMqttServerUIExtensions
             services.AddScoped<IdentityRedirectManager>();
             services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
             services.AddCascadingAuthenticationState();
+#if NET10_0
+            services.AddCascadingValue(IdentityRedirectManager.StatusMessageKey, static sp =>
+            {
+                var accessor = sp.GetRequiredService<Microsoft.AspNetCore.Http.IHttpContextAccessor>();
+                if (accessor.HttpContext is { Request: var request, Response: var response })
+                {
+                    if (request.Cookies.TryGetValue(IdentityRedirectManager.StatusMessageKey, out var message))
+                    {
+                        response.Cookies.Delete(IdentityRedirectManager.StatusMessageKey);
+                        return message;
+                    }
+                }
+
+                return null;
+            });
+#endif
 
             services.AddRazorComponents().AddInteractiveServerComponents();
 

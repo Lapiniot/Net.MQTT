@@ -2,20 +2,21 @@
 @using System.Reflection
 @inject IAuthorizationService AuthorizationService;
 
-<nav class="navbar grow shrink basis-auto p-0 
-    grid grid-['brand'_auto_'menu'_1fr_'logo'_auto/1fr]">
+<script type="module" src="@Assets["_content/Mqtt.Server.Web/Components/Layout/NavMenu.razor.js"]"></script>
+
+<nav-menu class="navbar grow shrink basis-auto p-0 grid grid-['brand'_auto_'menu'_1fr_'logo'_auto/1fr]">
     <a class="navbar-brand grid-area-[brand] h-14 border-b-1 border-b-black/10 bg-black/40 leading-14 m-0 p-0 ps-3"
-        href="/" title="v@(version)">
+       href="/" title="v@(version)">
         <svg xmlns="http://www.w3.org/2000/svg" height="36" viewBox="0 -960 960 960" width="36">
             <path d="M80-600v-160q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v160h-80v-160H160v160H80Zm80 360q-33 0-56.5-23.5T80-320v-200h80v200h640v-200h80v200q0 33-23.5 56.5T800-240H160ZM40-120v-80h880v80H40Zm440-420ZM80-520v-80h240q11 0 21 6t15 16l47 93 123-215q5-9 14-14.5t20-5.5q11 0 21 5.5t15 16.5l49 98h235v80H620q-11 0-21-5.5T584-542l-26-53-123 215q-5 10-15 15t-21 5q-11 0-20.5-6T364-382l-69-138H80Z" />
         </svg>
         <span class="align-middle">@description</span>
     </a>
     <input type="checkbox" title="Navigation menu" class="navbar-toggler mr-3 grid-area-[brand] place-self-[center_end] sm:hidden" />
-    <ul class="nav nav-scrollable flex-col flex-nowrap p-3" onclick="document.querySelector('.navbar-toggler').click()">
+    <ul class="nav nav-scrollable flex-col flex-nowrap p-3">
         <li class="nav-item">
             <NavLink href="" Match="NavLinkMatch.All" class="nav-link"
-                title="View server health and statistic metrics">
+                     title="View server health and statistic metrics">
                 <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">
                     <path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z" />
                 </svg>Dashboard
@@ -47,10 +48,10 @@
         </AuthorizeView>
     </ul>
     <a href="https://mqtt.org" target="_blank" class="hidden sm:inline-block text-center m-2 no-underline text-white"
-        title="Learn more about the MQTT protocol on mqtt.org">
+       title="Learn more about the MQTT protocol on mqtt.org">
         <img src="@Assets["_content/Mqtt.Server.Web/mqtt-logo.svg"]" class="align-bottom inline h-[30px]" />
     </a>
-</nav>
+</nav-menu>
 
 @code {
     [CascadingParameter]

@@ -27,13 +27,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Remove="Components/Account/Pages/Manage/Passkeys.razor" />
-    <Content Remove="Components/Account/Pages/Manage/RenamePasskey.razor" />
+    <Compile Remove="PasskeyAuthenticators.cs" />
   </ItemGroup>
 
-  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
-    <Content Include="Components/Account/Pages/Manage/Passkeys.razor" />
-    <Content Include="Components/Account/Pages/Manage/RenamePasskey.razor" />
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <Compile Remove="IdentityRedirectManagerExtensions.cs" />
+    <Compile Remove="Components/DisplayName.cs" />
+    <Compile Include="PasskeyAuthenticators.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -42,6 +42,8 @@
     <Using Include="Microsoft.AspNetCore.Mvc.ApplicationParts" />
     <Using Include="Microsoft.AspNetCore.Mvc.Razor" />
     <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.AspNetCore.Components.CascadingParameterAttribute" Alias="SupplyParameterFromTempDataAttribute"
+      Condition=" '$(TargetFramework)' == 'net10.0' " />
   </ItemGroup>
 
   <Target Name="BuildCss" BeforeTargets="PreBuildEvent">

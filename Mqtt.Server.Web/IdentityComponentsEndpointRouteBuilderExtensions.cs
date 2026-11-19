@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -13,7 +14,9 @@ using Mqtt.Server.Identity.Data;
 using Mqtt.Server.Web.Components.Account.Pages;
 using Mqtt.Server.Web.Components.Account.Pages.Manage;
 
-namespace Mqtt.Server.Web;
+#pragma warning disable IDE0130 // Namespace does not match folder structure
+namespace Microsoft.AspNetCore.Routing;
+#pragma warning restore IDE0130 // Namespace does not match folder structure
 
 internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
 {
@@ -34,7 +37,8 @@ internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
             {
                 IEnumerable<KeyValuePair<string, StringValues>> query = [
                     new("ReturnUrl", returnUrl),
-                new("Action", ExternalLogin.LoginCallbackAction)];
+                    new("Action", ExternalLogin.LoginCallbackAction)
+                ];
 
                 var redirectUrl = UriHelper.BuildRelative(
                     context.Request.PathBase,
@@ -54,13 +58,16 @@ internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
                 return TypedResults.LocalRedirect($"~/{returnUrl}");
             });
 
-            accountGroup.MapPost("/PasskeyCreationOptions", async (
+            accountGroup.MapPost("/PasskeyCreationOptions", [RequireAntiforgeryToken] async (
                 HttpContext context,
                 [FromServices] UserManager<ApplicationUser> userManager,
-                [FromServices] SignInManager<ApplicationUser> signInManager,
-                [FromServices] Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery) =>
+                [FromServices] SignInManager<ApplicationUser> signInManager) =>
             {
-                await antiforgery.ValidateRequestAsync(context);
+                var antiforgeryValidationFeature = context.Features.Get<IAntiforgeryValidationFeature>();
+                if (antiforgeryValidationFeature is not { IsValid: true })
+                {
+                    return Results.BadRequest(antiforgeryValidationFeature?.Error?.Message ?? "Antiforgery validation failed.");
+                }
 
                 var user = await userManager.GetUserAsync(context.User);
                 if (user is null)
@@ -79,14 +86,17 @@ internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
                 return TypedResults.Content(optionsJson, contentType: "application/json");
             });
 
-            accountGroup.MapPost("/PasskeyRequestOptions", async (
+            accountGroup.MapPost("/PasskeyRequestOptions", [RequireAntiforgeryToken] async (
                 HttpContext context,
                 [FromServices] UserManager<ApplicationUser> userManager,
                 [FromServices] SignInManager<ApplicationUser> signInManager,
-                [FromServices] Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery,
                 [FromQuery] string? username) =>
             {
-                await antiforgery.ValidateRequestAsync(context);
+                var antiforgeryValidationFeature = context.Features.Get<IAntiforgeryValidationFeature>();
+                if (antiforgeryValidationFeature is not { IsValid: true })
+                {
+                    return Results.BadRequest(antiforgeryValidationFeature?.Error?.Message ?? "Antiforgery validation failed.");
+                }
 
                 var user = string.IsNullOrEmpty(username) ? null : await userManager.FindByNameAsync(username);
                 var optionsJson = await signInManager.MakePasskeyRequestOptionsAsync(user);
@@ -115,11 +125,17 @@ internal static partial class IdentityComponentsEndpointRouteBuilderExtensions
             var loggerFactory = endpoints.ServiceProvider.GetRequiredService<ILoggerFactory>();
             var downloadLogger = loggerFactory.CreateLogger("DownloadPersonalData");
 
-            manageGroup.MapPost("/DownloadPersonalData", async (
+            manageGroup.MapPost("/DownloadPersonalData", [RequireAntiforgeryToken] async (
                 HttpContext context,
                 [FromServices] UserManager<ApplicationUser> userManager,
                 [FromServices] AuthenticationStateProvider authenticationStateProvider) =>
             {
+                var antiforgeryValidationFeature = context.Features.Get<IAntiforgeryValidationFeature>();
+                if (antiforgeryValidationFeature is not { IsValid: true })
+                {
+                    return Results.BadRequest(antiforgeryValidationFeature?.Error?.Message ?? "Antiforgery validation failed.");
+                }
+
                 var user = await userManager.GetUserAsync(context.User);
                 if (user is null)
                 {

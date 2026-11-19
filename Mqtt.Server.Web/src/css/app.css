@@ -131,7 +131,7 @@
 }
 
 @layer components {
-  nav.navbar {
+  nav-menu.navbar {
     @apply overflow-hidden;
 
     .navbar-brand {

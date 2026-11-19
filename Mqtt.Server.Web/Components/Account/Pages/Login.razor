@@ -21,15 +21,21 @@
                 <DataAnnotationsValidator />
                 <h2>Use a local account to log in.</h2>
                 <hr />
-                @* <ValidationSummary class="text-danger" role="alert" /> *@
-                <div class="form-floating mb-4">
+                <div role="alert" aria-atomic="true">
+                    <ValidationSummary class="text-danger" />
+                </div>
+                <div class="form-floating mb-3">
                     <InputText @bind-Value="Input.UserName" id="Input.UserName" class="form-control" autocomplete="username webauthn" aria-required="true" placeholder="name@example.com" />
-                    <label for="Input.UserName" class="form-label">Username</label>
+                    <label for="Input.UserName" class="form-label">
+                        <DisplayName For="() => Input.UserName" />
+                    </label>
                     <ValidationMessage For="() => Input.UserName" class="text-danger" />
                 </div>
                 <div class="form-floating mb-4">
                     <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                    <label for="Input.Password" class="form-label">Password</label>
+                    <label for="Input.Password" class="form-label">
+                        <DisplayName For="() => Input.Password" />
+                    </label>
                     <ValidationMessage For="() => Input.Password" class="text-danger" />
                 </div>
                 <div class="checkbox mb-4">
@@ -71,11 +77,14 @@
 </div>
 
 @code {
-    private EditContext editContext = default!;
     private string? errorMessage;
+    private EditContext editContext = default!;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]
+    private string? IdentityStatusMessage { get; set; }
 
     [SupplyParameterFromForm]
     private InputModel Input { get; set; } = default!;
@@ -85,6 +94,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        errorMessage = IdentityStatusMessage;
+        IdentityStatusMessage = null;
         Input ??= new();
         editContext = new(Input);
         editContext.SetFieldCssClassProvider(OmitValidStateFieldCssClassProvider.Instance);
@@ -126,7 +137,7 @@
             // To enable password failures to trigger account lockout, set lockoutOnFailure: true
             result = await SignInManager.PasswordSignInAsync(Input.UserName, Input.Password, Input.RememberMe, lockoutOnFailure: false);
         }
-      
+
         if (result.Succeeded)
         {
             Logger.LogInformation("User logged in.");
@@ -135,8 +146,8 @@
         else if (result.RequiresTwoFactor)
         {
             RedirectManager.RedirectTo(
-            "Account/LoginWith2fa",
-            new() { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
+                "Account/LoginWith2fa",
+                new() { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
         }
         else if (result.IsLockedOut)
         {
@@ -152,14 +163,17 @@
     private sealed class InputModel
     {
         [Required]
+        [Display(Name = "User Name")]
         public string UserName { get; set; } = "";
 
         [Required]
         [DataType(DataType.Password)]
+        [Display(Name = "Password")]
         public string Password { get; set; } = "";
 
         [Display(Name = "Remember me?")]
         public bool RememberMe { get; set; }
+
         public PasskeyInputModel? Passkey { get; set; }
     }
 }

@@ -10,14 +10,16 @@
 <PageTitle>Profile</PageTitle>
 
 <h5>Profile</h5>
-<StatusMessage />
+<StatusMessage Message="@message" />
 
 <div class="row">
     <div class="lg:w-[50%] lg:flex-none">
         <EditForm EditContext="editContext" FormName="profile" OnValidSubmit="OnValidSubmitAsync" method="post">
             <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-4">
+            <div role="alert" aria-atomic="true">
+                <ValidationSummary class="text-danger" />
+            </div>
+            <div class="form-floating mb-3">
                 <input type="text" value="@username" id="username" class="form-control" placeholder="Choose your username." disabled />
                 <label for="username" class="form-label">Username</label>
             </div>
@@ -33,6 +35,7 @@
 
 @code {
     private EditContext? editContext;
+    private string? message;
     private ApplicationUser? user;
     private string? username;
     private string? phoneNumber;
@@ -40,11 +43,16 @@
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
+    [SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]
+    private string? IdentityStatusMessage { get; set; }
+
     [SupplyParameterFromForm]
     private InputModel Input { get; set; } = default!;
 
     protected override async Task OnInitializedAsync()
     {
+        message = IdentityStatusMessage;
+        IdentityStatusMessage = null;
         Input ??= new();
         editContext = new(Input);
         editContext.SetFieldCssClassProvider(OmitValidStateFieldCssClassProvider.Instance);
@@ -52,7 +60,7 @@
         user = await UserManager.GetUserAsync(HttpContext.User);
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            RedirectManager.RedirectTo("Account/InvalidUser");
             return;
         }
 
@@ -66,7 +74,7 @@
     {
         if (user is null)
         {
-            RedirectManager.RedirectToInvalidUser(UserManager, HttpContext);
+            RedirectManager.RedirectTo("Account/InvalidUser");
             return;
         }
 
@@ -75,13 +83,23 @@
             var setPhoneResult = await UserManager.SetPhoneNumberAsync(user, Input.PhoneNumber);
             if (!setPhoneResult.Succeeded)
             {
-                RedirectManager.RedirectToCurrentPageWithStatus("Error: Failed to set phone number.", HttpContext);
+                RedirectWithStatus("Error: Failed to set phone number.");
                 return;
             }
         }
 
         await SignInManager.RefreshSignInAsync(user);
-        RedirectManager.RedirectToCurrentPageWithStatus("Your profile has been updated", HttpContext);
+        RedirectWithStatus("Your profile has been updated");
+    }
+
+    private void RedirectWithStatus(string statusMessage)
+    {
+        IdentityStatusMessage = statusMessage;
+#if NET10_0
+        RedirectManager.RedirectToCurrentPage(statusMessage, HttpContext);
+#else
+        RedirectManager.RedirectToCurrentPage();
+#endif
     }
 
     private sealed class InputModel
