@@ -35,6 +35,10 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             name: "fk_identity_user_token_string_asp_net_users_application_user_id",
             table: "asp_net_user_tokens");
 
+        migrationBuilder.DropForeignKey(
+            name: "fk_identity_user_passkey_string_asp_net_users_application_user_id",
+            table: "asp_net_user_passkeys");
+
         migrationBuilder.DropPrimaryKey(
             name: "pk_application_user",
             table: "asp_net_users");
@@ -63,6 +67,10 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             name: "pk_identity_role_claim_string",
             table: "asp_net_role_claims");
 
+        migrationBuilder.DropPrimaryKey(
+            name: "pk_identity_user_passkey_string",
+            table: "asp_net_user_passkeys");
+
         migrationBuilder.RenameIndex(
             name: "ix_identity_user_role_string_role_id",
             table: "asp_net_user_roles",
@@ -82,6 +90,11 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             name: "ix_identity_role_claim_string_role_id",
             table: "asp_net_role_claims",
             newName: "ix_asp_net_role_claims_role_id");
+
+        migrationBuilder.RenameIndex(
+            name: "ix_identity_user_passkey_string_user_id",
+            table: "asp_net_user_passkeys",
+            newName: "ix_asp_net_user_passkeys_user_id");
 
         migrationBuilder.AlterColumn<string>(
             name: "phone_number",
@@ -164,6 +177,11 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             table: "asp_net_role_claims",
             column: "id");
 
+        migrationBuilder.AddPrimaryKey(
+            name: "pk_asp_net_user_passkeys",
+            table: "asp_net_user_passkeys",
+            column: "credential_id");
+
         migrationBuilder.AddForeignKey(
             name: "fk_asp_net_role_claims_asp_net_roles_role_id",
             table: "asp_net_role_claims",
@@ -211,6 +229,14 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             principalTable: "asp_net_users",
             principalColumn: "id",
             onDelete: ReferentialAction.Cascade);
+
+        migrationBuilder.AddForeignKey(
+            name: "fk_asp_net_user_passkeys_asp_net_users_user_id",
+            table: "asp_net_user_passkeys",
+            column: "user_id",
+            principalTable: "asp_net_users",
+            principalColumn: "id",
+            onDelete: ReferentialAction.Cascade);
     }
 
     /// <inheritdoc />
@@ -240,6 +266,10 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             name: "fk_asp_net_user_tokens_asp_net_users_user_id",
             table: "asp_net_user_tokens");
 
+        migrationBuilder.DropForeignKey(
+            name: "fk_asp_net_user_passkeys_asp_net_users_user_id",
+            table: "asp_net_user_passkeys");
+
         migrationBuilder.DropPrimaryKey(
             name: "pk_asp_net_users",
             table: "asp_net_users");
@@ -268,6 +298,10 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             name: "pk_asp_net_role_claims",
             table: "asp_net_role_claims");
 
+        migrationBuilder.DropPrimaryKey(
+            name: "pk_asp_net_user_passkeys",
+            table: "asp_net_user_passkeys");
+
         migrationBuilder.RenameIndex(
             name: "ix_asp_net_user_roles_role_id",
             table: "asp_net_user_roles",
@@ -287,6 +321,11 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             name: "ix_asp_net_role_claims_role_id",
             table: "asp_net_role_claims",
             newName: "ix_identity_role_claim_string_role_id");
+
+        migrationBuilder.RenameIndex(
+            name: "ix_asp_net_user_passkeys_user_id",
+            table: "asp_net_user_passkeys",
+            newName: "ix_identity_user_passkey_string_user_id");
 
         migrationBuilder.AlterColumn<string>(
             name: "phone_number",
@@ -369,6 +408,11 @@ public partial class UpdateNamesAfterConventionFixes : Migration
             table: "asp_net_role_claims",
             column: "id");
 
+        migrationBuilder.AddPrimaryKey(
+            name: "pk_identity_user_passkey_string",
+            table: "asp_net_user_passkeys",
+            column: "credential_id");
+
         migrationBuilder.AddForeignKey(
             name: "fk_identity_role_claim_string_asp_net_roles_identity_role_id",
             table: "asp_net_role_claims",
@@ -412,6 +456,14 @@ public partial class UpdateNamesAfterConventionFixes : Migration
         migrationBuilder.AddForeignKey(
             name: "fk_identity_user_token_string_asp_net_users_application_user_id",
             table: "asp_net_user_tokens",
+            column: "user_id",
+            principalTable: "asp_net_users",
+            principalColumn: "id",
+            onDelete: ReferentialAction.Cascade);
+
+        migrationBuilder.AddForeignKey(
+            name: "fk_identity_user_passkey_string_asp_net_users_application_user_id",
+            table: "asp_net_user_passkeys",
             column: "user_id",
             principalTable: "asp_net_users",
             principalColumn: "id",
