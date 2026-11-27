@@ -234,7 +234,9 @@ healthChecks.MapMemoryHealthCheck("memory");
 if (RuntimeOptions.WebUISupported)
 {
     app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+#if !NET11_0_OR_GREATER
     app.UseAntiforgery();
+#endif
     app.UseAuthorization();
     app.MapStaticAssets();
     app.MapMqttServerUI();

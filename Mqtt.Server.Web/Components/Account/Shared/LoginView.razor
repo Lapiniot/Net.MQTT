@@ -14,7 +14,13 @@
             </div>
             <div class="nav-item">
                 <form action="Account/Logout" method="post">
+@{
+#if !NET11_0_OR_GREATER
+}
                     <AntiforgeryToken />
+@{
+#endif
+}
                     <input type="hidden" name="ReturnUrl" value="@currentUrl" />
                     <button type="submit" class="nav-link">
                         <svg height="24" viewBox="0 -960 960 960" width="24">

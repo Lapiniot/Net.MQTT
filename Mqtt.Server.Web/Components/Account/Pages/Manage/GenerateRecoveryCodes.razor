@@ -30,7 +30,13 @@ else
     </div>
     <div>
         <form @formname="generate-recovery-codes" @onsubmit="OnSubmitAsync" method="post">
+@{
+#if !NET11_0_OR_GREATER
+}
             <AntiforgeryToken />
+@{
+#endif
+}
             <button class="btn btn-danger" type="submit">Generate Recovery Codes</button>
         </form>
     </div>

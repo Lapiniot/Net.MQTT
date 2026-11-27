@@ -18,7 +18,13 @@
         </p>
         <div class="flex gap-1">
             <form action="Account/Manage/DownloadPersonalData" method="post">
+@{
+#if !NET11_0_OR_GREATER
+}
                 <AntiforgeryToken />
+@{
+#endif
+}
                 <button class="btn btn-primary" type="submit">Download</button>
             </form>
             <a href="Account/Manage/DeletePersonalData" class="btn btn-danger">Delete</a>

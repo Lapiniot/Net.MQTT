@@ -17,7 +17,13 @@ else
 {
     <form action="Account/PerformExternalLogin" method="post">
         <div>
+@{
+#if !NET11_0_OR_GREATER
+}
             <AntiforgeryToken />
+@{
+#endif
+}
             <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
             <p>
                 @foreach (var provider in externalLogins)

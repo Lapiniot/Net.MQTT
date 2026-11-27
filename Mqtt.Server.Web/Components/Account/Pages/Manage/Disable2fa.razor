@@ -23,7 +23,13 @@
 
 <div>
     <form @formname="disable-2fa" @onsubmit="OnSubmitAsync" method="post">
+@{
+#if !NET11_0_OR_GREATER
+}
         <AntiforgeryToken />
+@{
+#endif
+}
         <button class="btn btn-danger" type="submit">Disable 2FA</button>
     </form>
 </div>

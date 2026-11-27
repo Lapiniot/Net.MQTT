@@ -19,7 +19,13 @@
 <div class="row">
     <div class="lg:w-[50%] lg:flex-none">
         <form @onsubmit="OnSendEmailVerificationAsync" @formname="send-verification" id="send-verification-form" method="post">
+@{
+#if !NET11_0_OR_GREATER
+}
             <AntiforgeryToken />
+@{
+#endif
+}
         </form>
         <EditForm EditContext="editContext" FormName="change-email" OnValidSubmit="OnValidSubmitAsync" method="post">
             <DataAnnotationsValidator />
