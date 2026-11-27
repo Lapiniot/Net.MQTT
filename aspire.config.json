@@ -1,5 +1,8 @@
 {
   "appHost": {
     "path": "Mqtt.Server.AppHost/Mqtt.Server.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.0"
   }
 }

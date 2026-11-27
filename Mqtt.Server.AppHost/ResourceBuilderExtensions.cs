@@ -1,7 +1,7 @@
 using Aspire.Hosting.Docker;
+using Aspire.Hosting.Dotnet;
 using Microsoft.Extensions.Configuration;
 using Mqtt.Server.Identity.Stores;
-using Projects;
 using IRWE = Aspire.Hosting.ApplicationModel.IResourceWithEnvironment;
 using IRWWS = Aspire.Hosting.ApplicationModel.IResourceWithWaitSupport;
 
@@ -235,14 +235,13 @@ internal static class ResourceBuilderExtensions
     {
         public bool UseDatabaseMigrations() => builder.Configuration.GetValue<bool?>("WithDbMigrations") ?? true;
 
-        public IResourceBuilder<ProjectResource> AddDatabaseMigration(string name)
+        public IResourceBuilder<DotnetProjectResource> AddDatabaseMigration(string name)
         {
-            return builder.AddProject<Mqtt_Server_Migrate>(name, options =>
-                {
-                    options.ExcludeKestrelEndpoints = true;
-                    options.ExcludeLaunchProfile = true;
-                })
-                .RunWithTargetFramework();
+            return builder.AddDotnetProject(name, "../Mqtt.Server.Migrate/Mqtt.Server.Migrate.csproj", options =>
+            {
+                options.ExcludeKestrelEndpoints = true;
+                options.ExcludeLaunchProfile = true;
+            }).RunWithTargetFramework();
         }
 
         public IResourceBuilder<ContainerResource> AddDatabaseMigrationContainer(string name)
@@ -252,20 +251,20 @@ internal static class ResourceBuilderExtensions
         }
     }
 
-    extension(IResourceBuilder<ProjectResource> resourceBuilder)
+    extension(IResourceBuilder<DotnetProjectResource> resourceBuilder)
     {
         /// <summary>
-        /// Adds --framework argument to be passed to the project resource when it is launched.
+        /// Selects the target framework used to build and launch the .net project resource.
         /// </summary>
         /// <remarks>
         /// TFM of the currently running Aspire host will be used 
         /// if <paramref name="framework"/> parameter is <see langword="null" />.
         /// </remarks>
-        /// <param name="framework">Target Framework Moniker to be used when project resource is built.</param>
+        /// <param name="framework">Target Framework Moniker to use for the .net project resource.</param>
         /// <returns><see cref="IResourceBuilder{T}"/></returns>
-        public IResourceBuilder<ProjectResource> RunWithTargetFramework(string? framework = null) =>
+        public IResourceBuilder<DotnetProjectResource> RunWithTargetFramework(string? framework = null) =>
             resourceBuilder.ApplicationBuilder.ExecutionContext.IsRunMode
-                ? resourceBuilder.WithArgs("--framework", framework ?? $"net{Environment.Version.ToString(2)}")
+                ? resourceBuilder.WithBuildEnvironment("TargetFramework", framework ?? $"net{Environment.Version.ToString(2)}")
                 : resourceBuilder;
     }
 

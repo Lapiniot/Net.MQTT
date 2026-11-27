@@ -1,6 +1,7 @@
 using Aspire.Hosting.Docker;
 using Aspire.Hosting.Docker.Resources.ComposeNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes;
+using Aspire.Hosting.Dotnet;
 using Microsoft.Extensions.Configuration;
 using Mqtt.Server.AppHost;
 using Net.Mqtt.Server.Aspire.Hosting;
@@ -41,12 +42,13 @@ if (runAsContainer)
 }
 else
 {
-    var server = builder.AddProject<Projects.Mqtt_Server>("mqtt-server", options =>
+    var server = builder.AddDotnetProject("mqtt-server", "../Mqtt.Server/Mqtt.Server.csproj", options =>
         {
             options.ExcludeKestrelEndpoints = true;
             options.ExcludeLaunchProfile = true;
         })
         .RunWithTargetFramework()
+        .WithEnvironment("DOTNET_ENVIRONMENT", builder.Environment.EnvironmentName)
         .PublishWithDotNetPublishArgs(ConfigureExtraDotNetPublishArgs)
         .WithHttpEndpointDefaults()
         .WithTcpEndpoint()
@@ -83,7 +85,7 @@ void ConfigureMigrator(IResourceBuilder<IResourceWithEnvironment> migrator)
         .WithOtlpExporter(OtlpProtocol.Grpc)
         .PublishWithOtlpApiKey(apiKeyParam);
 
-    if (migrator is IResourceBuilder<ProjectResource> projectResource)
+    if (migrator is IResourceBuilder<DotnetProjectResource> projectResource)
     {
         projectResource.PublishWithDotNetPublishArgs(ConfigureExtraDotNetPublishArgs);
     }

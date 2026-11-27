@@ -1,3 +1,4 @@
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.Publishing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -7,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 internal static class ContainerImageDotNetPublishArgsExtensions
 {
-    extension<T>(IResourceBuilder<T> resourceBuilder) where T : ProjectResource
+    extension<T>(IResourceBuilder<T> resourceBuilder) where T : DotnetProjectResource
     {
         public IResourceBuilder<T> PublishWithDotNetPublishArgs(Func<ContainerImageDotNetPublishArgsCallbackContext, Task> callback)
         {
