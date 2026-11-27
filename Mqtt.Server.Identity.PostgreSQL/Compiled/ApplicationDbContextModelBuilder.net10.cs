@@ -79,6 +79,16 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             microsoftAspNetCoreIdentityIdentityUserPasskeystringTableBase.AddTypeMapping(microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase, null);
             defaultTableMappings.Add(microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase);
 
+            var identityUserPasskey = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserPasskey<string>")!;
+
+            var defaultTableMappings4 = new List<TableMappingBase<ColumnMappingBase>>();
+            identityUserPasskey.SetRuntimeAnnotation("Relational:DefaultMappings", defaultTableMappings4);
+            var microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0 = new TableMappingBase<ColumnMappingBase>(identityUserPasskey, microsoftAspNetCoreIdentityIdentityUserPasskeystringTableBase, null);
+            microsoftAspNetCoreIdentityIdentityUserPasskeystringTableBase.AddTypeMapping(microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0, false);
+            defaultTableMappings4.Add(microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0);
+            RelationalModel.CreateColumnMapping((ColumnBase<ColumnMappingBase>)credential_idColumnBase, identityUserPasskey.FindProperty("CredentialId")!, microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0);
+            RelationalModel.CreateColumnMapping((ColumnBase<ColumnMappingBase>)user_idColumnBase, identityUserPasskey.FindProperty("UserId")!, microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0);
+
             var tableMappings = new List<TableMapping>();
             identityPasskeyData.SetRuntimeAnnotation("Relational:TableMappings", tableMappings);
             var asp_net_user_passkeysTable = new Table("asp_net_user_passkeys", null, relationalModel);
@@ -103,6 +113,17 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
                 new[] { "IdentityUserPasskeyCredentialId" },
                 "Microsoft.AspNetCore.Identity.IdentityUserPasskey<string>",
                 new[] { "CredentialId" }));
+            var tableMappings4 = new List<TableMapping>();
+            identityUserPasskey.SetRuntimeAnnotation("Relational:TableMappings", tableMappings4);
+            var asp_net_user_passkeysTableMapping0 = new TableMapping(identityUserPasskey, asp_net_user_passkeysTable, null)
+            {
+                IsSharedTablePrincipal = true,
+            };
+            asp_net_user_passkeysTable.AddTypeMapping(asp_net_user_passkeysTableMapping0, false);
+            tableMappings4.Add(asp_net_user_passkeysTableMapping0);
+            RelationalModel.CreateColumnMapping(credential_idColumn, identityUserPasskey.FindProperty("CredentialId")!, asp_net_user_passkeysTableMapping0);
+            RelationalModel.CreateColumnMapping(user_idColumn, identityUserPasskey.FindProperty("UserId")!, asp_net_user_passkeysTableMapping0);
+
             var pk_asp_net_user_passkeys = new UniqueConstraint("pk_asp_net_user_passkeys", asp_net_user_passkeysTable, new[] { credential_idColumn });
             asp_net_user_passkeysTable.PrimaryKey = pk_asp_net_user_passkeys;
             pk_asp_net_user_passkeys.SetRowKeyValueFactory(new SimpleRowKeyValueFactory<byte[]>(pk_asp_net_user_passkeys));
@@ -427,27 +448,6 @@ namespace Mqtt.Server.Identity.PostgreSQL.Compiled
             ix_asp_net_user_logins_user_id.MappedIndexes.Add(ix_asp_net_user_logins_user_idIx);
             RelationalModel.GetOrCreateTableIndexes(ix_asp_net_user_logins_user_idIx).Add(ix_asp_net_user_logins_user_id);
             asp_net_user_loginsTable.Indexes.Add("ix_asp_net_user_logins_user_id", ix_asp_net_user_logins_user_id);
-
-            var identityUserPasskey = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserPasskey<string>")!;
-
-            var defaultTableMappings4 = new List<TableMappingBase<ColumnMappingBase>>();
-            identityUserPasskey.SetRuntimeAnnotation("Relational:DefaultMappings", defaultTableMappings4);
-            var microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0 = new TableMappingBase<ColumnMappingBase>(identityUserPasskey, microsoftAspNetCoreIdentityIdentityUserPasskeystringTableBase, null);
-            microsoftAspNetCoreIdentityIdentityUserPasskeystringTableBase.AddTypeMapping(microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0, false);
-            defaultTableMappings4.Add(microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0);
-            RelationalModel.CreateColumnMapping((ColumnBase<ColumnMappingBase>)credential_idColumnBase, identityUserPasskey.FindProperty("CredentialId")!, microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0);
-            RelationalModel.CreateColumnMapping((ColumnBase<ColumnMappingBase>)user_idColumnBase, identityUserPasskey.FindProperty("UserId")!, microsoftAspNetCoreIdentityIdentityUserPasskeystringMappingBase0);
-
-            var tableMappings4 = new List<TableMapping>();
-            identityUserPasskey.SetRuntimeAnnotation("Relational:TableMappings", tableMappings4);
-            var asp_net_user_passkeysTableMapping0 = new TableMapping(identityUserPasskey, asp_net_user_passkeysTable, null)
-            {
-                IsSharedTablePrincipal = true,
-            };
-            asp_net_user_passkeysTable.AddTypeMapping(asp_net_user_passkeysTableMapping0, false);
-            tableMappings4.Add(asp_net_user_passkeysTableMapping0);
-            RelationalModel.CreateColumnMapping(credential_idColumn, identityUserPasskey.FindProperty("CredentialId")!, asp_net_user_passkeysTableMapping0);
-            RelationalModel.CreateColumnMapping(user_idColumn, identityUserPasskey.FindProperty("UserId")!, asp_net_user_passkeysTableMapping0);
 
             var identityUserRole = FindEntityType("Microsoft.AspNetCore.Identity.IdentityUserRole<string>")!;
 
