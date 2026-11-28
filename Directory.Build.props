@@ -14,7 +14,7 @@
     <AnalysisLevel>latest-All</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <ImplicitUsings>enable</ImplicitUsings>
-    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <Features Condition="'$(TargetFramework)' == 'net11.0'">$(Features);runtime-async=on</Features>
     <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
     <TieredPGO>true</TieredPGO>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
