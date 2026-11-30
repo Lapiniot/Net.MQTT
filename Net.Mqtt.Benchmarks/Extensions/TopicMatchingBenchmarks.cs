@@ -5,6 +5,7 @@ using V10 = Net.Mqtt.Benchmarks.Extensions.MqttExtensionsV10;
 using V11 = Net.Mqtt.Benchmarks.Extensions.MqttExtensionsV11;
 using V12 = Net.Mqtt.Benchmarks.Extensions.MqttExtensionsV12;
 using V13 = Net.Mqtt.Benchmarks.Extensions.TopicHelpersV13;
+using V14 = Net.Mqtt.Benchmarks.Extensions.TopicHelpersV14;
 using V2 = Net.Mqtt.Benchmarks.Extensions.MqttExtensionsV2;
 using V3 = Net.Mqtt.Benchmarks.Extensions.MqttExtensionsV3;
 using V4 = Net.Mqtt.Benchmarks.Extensions.MqttExtensionsV4;
@@ -277,7 +278,7 @@ public class TopicMatchingBenchmarks
 
     [Benchmark]
     [ArgumentsSource(nameof(Samples))]
-    [BenchmarkCategory("TopicMatches", "v13", "Previous", "Recent")]
+    [BenchmarkCategory("TopicMatches", "v13")]
     public void TopicMatchesV13([NotNull] FilterTopicSampleSet sampleSet)
     {
         var span = sampleSet.Samples.AsSpan();
@@ -289,8 +290,20 @@ public class TopicMatchingBenchmarks
 
     [Benchmark]
     [ArgumentsSource(nameof(Samples))]
-    [BenchmarkCategory("TopicMatches", "v14", "Current", "Recent")]
+    [BenchmarkCategory("TopicMatches", "v14", "Previous", "Recent")]
     public void TopicMatchesV14([NotNull] FilterTopicSampleSet sampleSet)
+    {
+        var span = sampleSet.Samples.AsSpan();
+        for (var i = 0; i < span.Length; i++)
+        {
+            V14.TopicMatches(span[i].Item1.Span, span[i].Item2.Span);
+        }
+    }
+
+    [Benchmark]
+    [ArgumentsSource(nameof(Samples))]
+    [BenchmarkCategory("TopicMatches", "v15", "Current", "Recent")]
+    public void TopicMatchesV15([NotNull] FilterTopicSampleSet sampleSet)
     {
         var span = sampleSet.Samples.AsSpan();
         for (var i = 0; i < span.Length; i++)
