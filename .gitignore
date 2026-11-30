@@ -16,3 +16,4 @@ artifacts
 node_modules
 Mqtt.Server.Web/wwwroot/css/app.min.css
 **/*.lscache
+**/.bdn
