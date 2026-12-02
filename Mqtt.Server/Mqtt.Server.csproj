@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <Import Project="../targets/PublishDefaults.props" />
+  <Import Project="../targets/PackAsToolDefaults.props" />
 
   <PropertyGroup>
     <AssemblyName>mqtt-server</AssemblyName>
@@ -13,24 +14,29 @@
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
   </PropertyGroup>
 
-  <Import Project="../Mqtt.Server.Identity.Stores/Mqtt.Server.Identity.Stores.props" />
-  <Import Project="../targets/PackAsToolDefaults.props" />
-
+  <!-- Nuget package configuration overrides -->
   <PropertyGroup>
     <ToolCommandName>mqtt-server</ToolCommandName>
     <PackageId>OOs.Mqtt.Server</PackageId>
   </PropertyGroup>
 
+  <!-- Application features to be included in the resulting build -->
   <PropertyGroup>
     <WebUISupport>true</WebUISupport>
     <MqttMetricsCollectionSupport>true</MqttMetricsCollectionSupport>
     <ThreadingInstrumentationSupport>false</ThreadingInstrumentationSupport>
+    <MSSQLSupport>true</MSSQLSupport>
+    <CosmosDBSupport>true</CosmosDBSupport>
+    <PostgreSQLSupport>true</PostgreSQLSupport>
   </PropertyGroup>
 
+  <!-- Garbage collection settings -->
   <PropertyGroup>
     <ServerGarbageCollection>true</ServerGarbageCollection>
     <GarbageCollectionAdaptationMode>1</GarbageCollectionAdaptationMode>
   </PropertyGroup>
+
+  <Import Project="../Mqtt.Server.Identity.Stores/Mqtt.Server.Identity.Stores.props" />
 
   <ItemGroup>
     <ContainerPort Include="1883" Type="tcp" />
@@ -75,8 +81,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <RuntimeHostConfigurationOption Include="Net.Mqtt.Server.MetricsCollection.IsSupported" Condition="'$(MqttMetricsCollectionSupport)' != ''" Value="$(MqttMetricsCollectionSupport)" Trim="true" />
-    <RuntimeHostConfigurationOption Include="OOs.Threading.Instrumentation.IsSupported" Condition="'$(ThreadingInstrumentationSupport)' != ''" Value="$(ThreadingInstrumentationSupport)" Trim="true" />
+    <RuntimeHostConfigurationOption Include="Net.Mqtt.Server.MetricsCollection.IsSupported" Condition="'$(MqttMetricsCollectionSupport)' != ''"
+      Value="$(MqttMetricsCollectionSupport)" Trim="true" />
+    <RuntimeHostConfigurationOption Include="OOs.Threading.Instrumentation.IsSupported" Condition="'$(ThreadingInstrumentationSupport)' != ''"
+      Value="$(ThreadingInstrumentationSupport)" Trim="true" />
     <RuntimeHostConfigurationOption Include="Mqtt.Server.WebUI.IsSupported" Condition="'$(WebUISupport)' != ''" Value="$(WebUISupport)" Trim="true" />
   </ItemGroup>
 
