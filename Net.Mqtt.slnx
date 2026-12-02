@@ -2,6 +2,7 @@
   <Folder Name="/OOs.Common/">
     <Project Path="OOs.Common/OOs.Common.CommandLine.Generators/OOs.Common.CommandLine.Generators.csproj" />
     <Project Path="OOs.Common/OOs.Common.CommandLine/OOs.Common.CommandLine.csproj" />
+    <Project Path="OOs.Common/OOs.Common.Generators/OOs.Common.Generators.csproj" />
     <Project Path="OOs.Common/OOs.Common.IO.Pipelines/OOs.Common.IO.Pipelines.csproj" />
     <Project Path="OOs.Common/OOs.Common.Memory/OOs.Common.Memory.csproj" />
     <Project Path="OOs.Common/OOs.Common.Net/OOs.Common.Net.csproj" />

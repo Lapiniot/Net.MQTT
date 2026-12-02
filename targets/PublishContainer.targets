@@ -1,4 +1,11 @@
 <Project>
+
+  <PropertyGroup Condition="'$(ContainerFamily)' == '' and '$(TargetFramework)' == 'net11.0'">
+    <_ContainerBaseImageVariant Condition="'$(SelfContained)' == 'true' or '$(PublishTrimmed)' == 'true' 
+      or '$(PublishAot)' == 'true'">-chiseled</_ContainerBaseImageVariant>
+    <ContainerFamily>resolute$(_ContainerBaseImageVariant)</ContainerFamily>
+  </PropertyGroup>
+
   <Target Name="_UnsetRuntimeIdentifierForMultiRID" BeforeTargets="ComputeContainerBaseImage">
     <PropertyGroup Condition="'$(RuntimeIdentifiers)' != ''">
       <RuntimeIdentifier></RuntimeIdentifier>
@@ -21,4 +28,5 @@
       </ContainerEnvironmentVariables>
     </ItemGroup>
   </Target>
+
 </Project>

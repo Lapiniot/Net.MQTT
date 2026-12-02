@@ -42,7 +42,7 @@ Build container image for Linux and x64 architecture. Distroless 'Ubuntu Chisele
 Image is pushed to the local docker image repository automatically.
 
 ``` sh
-dotnet publish /t:PublishContainer -c Release -f net10.0 -r linux-x64 --self-contained /p:PublishTrimmed=true /p:SuppressTrimAnalysisWarnings=true ./Mqtt.Server
+dotnet publish /t:PublishContainer -c Release -f net11.0 -r linux-x64 --self-contained /p:PublishTrimmed=true /p:SuppressTrimAnalysisWarnings=true ./Mqtt.Server
 ```
 > [!TIP]
 >
@@ -56,13 +56,13 @@ dotnet publish /t:PublishContainer -c Release -f net10.0 -r linux-x64 --self-con
 Build container image with name 'docker_user/mqtt-server' and publish to the online registry (docker.io e.g.)
 
 ``` sh
-dotnet publish /t:PublishContainer -c Release -f net10.0 -r linux-x64 --self-contained /p:PublishTrimmed=true /p:SuppressTrimAnalysisWarnings=true /p:ContainerRepository='docker_user/mqtt-server' /p:ContainerRegistry='docker.io' ./Mqtt.Server
+dotnet publish /t:PublishContainer -c Release -f net11.0 -r linux-x64 --self-contained /p:PublishTrimmed=true /p:SuppressTrimAnalysisWarnings=true /p:ContainerRepository='docker_user/mqtt-server' /p:ContainerRegistry='docker.io' ./Mqtt.Server
 ```
 
 It is also possible to build and publish multi-architecture images:
 
 ``` sh
-dotnet build /t:PublishContainer -c Release -f net10.0 \
+dotnet build /t:PublishContainer -c Release -f net11.0 \
 /p:RuntimeIdentifiers='"linux-x64;linux-arm64"' \
 /p:ContainerRepository='docker_user/mqtt-server' \
 /p:ContainerRegistry='docker.io' \

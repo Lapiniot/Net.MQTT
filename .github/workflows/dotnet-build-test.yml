@@ -33,7 +33,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: ${{ vars.NET10_SDK_VERSION || '10.0.x' }}
+          dotnet-version: ${{ vars.NET11_SDK_VERSION || '11.0.x' }}
       - name: Restore dependencies
         run: dotnet restore
       - name: Build

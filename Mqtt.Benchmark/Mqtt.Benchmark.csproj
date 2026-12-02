@@ -29,7 +29,11 @@
       <OutputItemType>Analyzer</OutputItemType>
       <PrivateAssets>all</PrivateAssets>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-      <AdditionalProperties>RuntimeIdentifier=</AdditionalProperties>
+    </ProjectReference>
+    <ProjectReference Include="../OOs.Common/OOs.Common.Generators/OOs.Common.Generators.csproj">
+      <OutputItemType>Analyzer</OutputItemType>
+      <PrivateAssets>all</PrivateAssets>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
   </ItemGroup>
 

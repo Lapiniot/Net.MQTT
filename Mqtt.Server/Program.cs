@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Authentication.Certificate;
 using Microsoft.AspNetCore.Identity;
@@ -10,7 +9,6 @@ using Mqtt.Server.Identity;
 using Mqtt.Server.Identity.Stores;
 using Mqtt.Server.Web;
 using OOs.Extensions.Hosting;
-using OOs.Reflection;
 using static System.Environment;
 
 Console.WriteLine();
@@ -27,7 +25,7 @@ Console.WriteLine("""
 ░░░░░    ░░░░░ ░░░░░     ░░░░░    ░░░░░░ ░░    ░░░░░       ░░░░░    
 
 """);
-Console.WriteLine(Assembly.GetEntryAssembly()!.BuildLogoString());
+Console.WriteLine($"{ProductInfo.Description} v{ProductInfo.InformationalVersion} ({ProductInfo.Copyright})");
 Console.Write("\e[39m\e[22m");
 Console.WriteLine();
 

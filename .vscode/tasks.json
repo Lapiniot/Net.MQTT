@@ -197,7 +197,7 @@
                 "net10.0",
                 "net11.0"
             ],
-            "default": "net10.0"
+            "default": "net11.0"
         },
         {
             "id": "rid",
@@ -205,7 +205,9 @@
             "type": "pickString",
             "options": [
                 "win-x64",
+                "win-arm64",
                 "osx-x64",
+                "osx-arm64",
                 "linux-x64",
                 "linux-arm64"
             ],

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../targets/PublishDefaults.props" />
+  <Import Project="../targets/PackAsToolDefaults.props" />
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,13 +11,12 @@
     <UserSecretsId>mqtt-server-eaa9f7e0-a6bc-4348-9dd1-7e8bf475e55c</UserSecretsId>
   </PropertyGroup>
 
-  <Import Project="../Mqtt.Server.Identity.Stores/Mqtt.Server.Identity.Stores.props" />
-  <Import Project="../targets/PackAsToolDefaults.props" />
-
   <PropertyGroup>
     <ToolCommandName>mqtt-server-migrate</ToolCommandName>
     <PackageId>OOs.Mqtt.Server.Migrate</PackageId>
   </PropertyGroup>
+
+  <Import Project="../Mqtt.Server.Identity.Stores/Mqtt.Server.Identity.Stores.props" />
 
   <ItemGroup>
     <ContainerEnvironmentVariable Include="ConnectionStrings__SqliteAppDbContextConnection"
@@ -38,7 +38,11 @@
       <OutputItemType>Analyzer</OutputItemType>
       <PrivateAssets>all</PrivateAssets>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-      <AdditionalProperties>RuntimeIdentifier=</AdditionalProperties>
+    </ProjectReference>
+    <ProjectReference Include="../OOs.Common/OOs.Common.Generators/OOs.Common.Generators.csproj">
+      <OutputItemType>Analyzer</OutputItemType>
+      <PrivateAssets>all</PrivateAssets>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
   </ItemGroup>
 
