@@ -85,28 +85,32 @@ public static partial class TopicHelpers
             do
             {
                 mask = Vector256.Equals(Vector256.LoadUnsafe(ref left, i), Vector256.LoadUnsafe(ref right, i)).ExtractMostSignificantBits();
-                if (mask != 0xFFFF_FFFFu) goto ret_add_mask_tzc;
+                if (mask != 0xFFFF_FFFFu)
+                    return i + uint.TrailingZeroCount(~mask);
                 i += (nuint)Vector256<byte>.Count;
             } while (i < length - (nuint)Vector256<byte>.Count);
 
             i = length - (nuint)Vector256<byte>.Count;
             mask = Vector256.Equals(Vector256.LoadUnsafe(ref left, i), Vector256.LoadUnsafe(ref right, i)).ExtractMostSignificantBits();
-            if (mask != 0xFFFF_FFFFu) goto ret_add_mask_tzc;
-            i += (nuint)Vector256<byte>.Count;
+            return mask != 0xFFFF_FFFFu
+                ? i + uint.TrailingZeroCount(~mask)
+                : i + (nuint)Vector256<byte>.Count;
         }
         else if (Vector128.IsHardwareAccelerated && length >= (nuint)Vector128<byte>.Count)
         {
             do
             {
                 mask = Vector128.Equals(Vector128.LoadUnsafe(ref left, i), Vector128.LoadUnsafe(ref right, i)).ExtractMostSignificantBits();
-                if (mask != 0xFFFFu) goto ret_add_mask_tzc;
+                if (mask != 0xFFFFu)
+                    return i + uint.TrailingZeroCount(~mask);
                 i += (nuint)Vector128<byte>.Count;
             } while (i < length - (nuint)Vector128<byte>.Count);
 
             i = length - (nuint)Vector128<byte>.Count;
             mask = Vector128.Equals(Vector128.LoadUnsafe(ref left, i), Vector128.LoadUnsafe(ref right, i)).ExtractMostSignificantBits();
-            if (mask != 0xFFFFu) goto ret_add_mask_tzc;
-            i += (nuint)Vector128<byte>.Count;
+            return mask != 0xFFFFu
+                ? i + uint.TrailingZeroCount(~mask)
+                : i + (nuint)Vector128<byte>.Count;
         }
         else if (length >= (nuint)nuint.Size)
         {
@@ -121,9 +125,10 @@ public static partial class TopicHelpers
 
             i = length - (nuint)nuint.Size;
             x = BitXor<nuint>(ref left, ref right, i);
-            if (x != 0)
-                return i + LeadingZeroByteCount(x);
-            i += (nuint)nuint.Size;
+
+            return x != 0
+                ? i + LeadingZeroByteCount(x)
+                : i + (nuint)nuint.Size;
         }
         else
         {
@@ -140,11 +145,9 @@ public static partial class TopicHelpers
                 if (Unsafe.AddByteOffset(ref left, i) != Unsafe.AddByteOffset(ref right, i))
                     break;
             }
-        }
 
-        return i;
-    ret_add_mask_tzc:
-        return i + uint.TrailingZeroCount(~mask);
+            return i;
+        }
     }
 
     internal static nuint FirstSegmentLength(ref byte source, nuint length)
@@ -159,28 +162,32 @@ public static partial class TopicHelpers
             do
             {
                 mask = Vector256.Equals(Vector256.LoadUnsafe(ref source, i), Vector256.Create(separator)).ExtractMostSignificantBits();
-                if (mask != 0x0u) goto ret_add_mask_tzc;
+                if (mask != 0x0u)
+                    return i + uint.TrailingZeroCount(mask);
                 i += (nuint)Vector256<byte>.Count;
             } while (i < length - (nuint)Vector256<byte>.Count);
 
             i = length - (nuint)Vector256<byte>.Count;
             mask = Vector256.Equals(Vector256.LoadUnsafe(ref source, i), Vector256.Create(separator)).ExtractMostSignificantBits();
-            if (mask != 0x0u) goto ret_add_mask_tzc;
-            i += (nuint)Vector256<byte>.Count;
+            return mask != 0x0u
+                ? i + uint.TrailingZeroCount(mask)
+                : i + (nuint)Vector256<byte>.Count;
         }
         else if (Vector128.IsHardwareAccelerated && length >= (nuint)Vector128<byte>.Count)
         {
             do
             {
                 mask = Vector128.Equals(Vector128.LoadUnsafe(ref source, i), Vector128.Create(separator)).ExtractMostSignificantBits();
-                if (mask != 0x0u) goto ret_add_mask_tzc;
+                if (mask != 0x0u)
+                    return i + uint.TrailingZeroCount(mask);
                 i += (nuint)Vector128<byte>.Count;
             } while (i < length - (nuint)Vector128<byte>.Count);
 
             i = length - (nuint)Vector128<byte>.Count;
             mask = Vector128.Equals(Vector128.LoadUnsafe(ref source, i), Vector128.Create(separator)).ExtractMostSignificantBits();
-            if (mask != 0x0u) goto ret_add_mask_tzc;
-            i += (nuint)Vector128<byte>.Count;
+            return mask != 0x0u
+                ? i + uint.TrailingZeroCount(mask)
+                : i + (nuint)Vector128<byte>.Count;
         }
         else
         {
@@ -188,7 +195,7 @@ public static partial class TopicHelpers
             {
                 for (; i <= length - 4; i += 4)
                 {
-                    if (Unsafe.AddByteOffset(ref source, i + 0) == separator) goto ret;
+                    if (Unsafe.AddByteOffset(ref source, i + 0) == separator) return i + 0;
                     if (Unsafe.AddByteOffset(ref source, i + 1) == separator) return i + 1;
                     if (Unsafe.AddByteOffset(ref source, i + 2) == separator) return i + 2;
                     if (Unsafe.AddByteOffset(ref source, i + 3) == separator) return i + 3;
@@ -200,11 +207,8 @@ public static partial class TopicHelpers
                 if (Unsafe.AddByteOffset(ref source, i) == separator)
                     break;
             }
-        }
 
-    ret:
-        return i;
-    ret_add_mask_tzc:
-        return i + uint.TrailingZeroCount(mask);
+            return i;
+        }
     }
 }
