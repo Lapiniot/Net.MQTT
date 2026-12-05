@@ -11,6 +11,9 @@ public class ChannelBenchmark
     [Params(20, 200, 1000, 10000, 30000)]
     public int Count { get; set; }
 
+    [BenchmarkCancellation]
+    public CancellationToken CancellationToken { get; set; }
+
     [IterationSetup]
     public void Setup()
     {
@@ -37,9 +40,9 @@ public class ChannelBenchmark
     [Benchmark]
     public async Task ReadAllAsync()
     {
-        await foreach (var item in data.Reader.ReadAllAsync().ConfigureAwait(false))
+        await foreach (var item in data.Reader.ReadAllAsync(CancellationToken).ConfigureAwait(false))
         {
-            item.TrySetCanceled();
+            item.TrySetCanceled(CancellationToken.None);
         }
     }
 
