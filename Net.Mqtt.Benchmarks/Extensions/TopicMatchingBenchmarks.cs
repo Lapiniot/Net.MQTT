@@ -21,7 +21,6 @@ namespace Net.Mqtt.Benchmarks.Extensions;
 [AllCategoriesFilter("TopicMatches")]
 [AnyCategoriesFilter("Baseline", "Previous", "Current")]
 [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByParams)]
-[MemoryRandomization]
 public class TopicMatchingBenchmarks
 {
     public static ImmutableArray<FilterTopicSampleSet> Samples { get; } = [
