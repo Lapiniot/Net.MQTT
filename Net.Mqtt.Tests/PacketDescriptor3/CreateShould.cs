@@ -66,12 +66,11 @@ public class CreateShould
     [Description("Verify that the PacketDescriptor struct throws an ArgumentOutOfRangeException when initialized with a default empty topic.")]
     public void ThrowArgumentOutOfRangeException_GivenDefaultEmptyTopic()
     {
-        var topic = ReadOnlyMemory<byte>.Empty;
-
         var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () => Mqtt.PacketDescriptor3.IUnionMembers.Create((topic, ReadOnlyMemory<byte>.Empty, 0)));
+            static () => Mqtt.PacketDescriptor3.IUnionMembers.Create(
+                (Topic: ReadOnlyMemory<byte>.Empty, Payload: ReadOnlyMemory<byte>.Empty, Flags: 0)));
 
-        Assert.AreEqual("Topic", exception.ParamName);
+        Assert.AreEqual("memory.Length", exception.ParamName);
     }
 
     [TestMethod]
@@ -83,16 +82,10 @@ public class CreateShould
     public void ThrowArgumentOutOfRangeException_GivenArbitraryZeroLengthTopic()
     {
         var exception = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () =>
-            {
-                var zeroLengthMemory = "data"u8.ToArray().AsMemory()[..0];
-                return Mqtt.PacketDescriptor3.IUnionMembers.Create((
-                                Topic: zeroLengthMemory,
-                                Payload: ReadOnlyMemory<byte>.Empty,
-                                Flags: 0));
-            });
+            static () => Mqtt.PacketDescriptor3.IUnionMembers.Create(
+                (Topic: "data"u8.ToArray().AsMemory()[..0], Payload: ReadOnlyMemory<byte>.Empty, Flags: 0)));
 
-        Assert.AreEqual("Topic", exception.ParamName);
+        Assert.AreEqual("memory.Length", exception.ParamName);
     }
 
     [TestMethod]

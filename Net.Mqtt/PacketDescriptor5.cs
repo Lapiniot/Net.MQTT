@@ -5,21 +5,19 @@ namespace Net.Mqtt;
 [Union]
 internal readonly struct PacketDescriptor5 : PacketDescriptor5.IUnionMembers
 {
-    private readonly IMqttPacketWriter5? packet;
+    private readonly IMqttPacketWriter5? writer;
     private readonly uint raw;
 
     private PacketDescriptor5(uint raw) => this.raw = raw;
 
-    private PacketDescriptor5(ushort raw) => this.raw = raw;
+    private PacketDescriptor5(IMqttPacketWriter5 writer) => this.writer = writer;
 
-    private PacketDescriptor5(IMqttPacketWriter5 packet) => this.packet = packet;
-
-    public bool HasValue => packet is not null
+    public bool HasValue => writer is not null
         || (raw & 0xF000_0000) is not 0
         || (raw & 0xFFFF_0000) is 0 && (raw & 0xF000) is not 0;
 
-    public object? Value => packet is not null
-        ? packet
+    public object? Value => writer is not null
+        ? writer
         : (raw & 0xF000_0000) is not 0
             ? raw
             : (raw & 0xFFFF_0000) is 0 && (raw & 0xF000) is not 0
@@ -28,7 +26,7 @@ internal readonly struct PacketDescriptor5 : PacketDescriptor5.IUnionMembers
 
     public bool TryGetValue(out uint value)
     {
-        if (packet is null && (raw & 0xF000_0000) is not 0)
+        if (writer is null && (raw & 0xF000_0000) is not 0)
         {
             value = raw;
             return true;
@@ -40,7 +38,7 @@ internal readonly struct PacketDescriptor5 : PacketDescriptor5.IUnionMembers
 
     public bool TryGetValue(out ushort value)
     {
-        if (packet is null && (raw & 0xFFFF_0000) is 0 && (raw & 0xF000) is not 0)
+        if (writer is null && (raw & 0xFFFF_0000) is 0 && (raw & 0xF000) is not 0)
         {
             value = (ushort)raw;
             return true;
@@ -52,7 +50,7 @@ internal readonly struct PacketDescriptor5 : PacketDescriptor5.IUnionMembers
 
     public bool TryGetValue([NotNullWhen(true)] out PublishPacket? value)
     {
-        if (packet is PublishPacket publishPacket)
+        if (writer is PublishPacket publishPacket)
         {
             value = publishPacket;
             return true;
@@ -64,9 +62,9 @@ internal readonly struct PacketDescriptor5 : PacketDescriptor5.IUnionMembers
 
     public bool TryGetValue([NotNullWhen(true)] out IMqttPacketWriter5? value)
     {
-        if (packet is not null)
+        if (writer is not null)
         {
-            value = packet;
+            value = writer;
             return true;
         }
 
