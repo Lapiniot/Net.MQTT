@@ -60,7 +60,7 @@ internal readonly struct PacketDescriptor3 : PacketDescriptor3.IUnionMembers
     {
         if (topicOrWriter.IsWriter)
         {
-            value = topicOrWriter.AsWriter();
+            value = topicOrWriter.AsWriter()!;
             return true;
         }
 
